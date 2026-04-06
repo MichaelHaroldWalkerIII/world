@@ -1,0 +1,66 @@
+# Example 1: Philosophical Demonstration
+# This program demonstrates WORLD's Aristotelian-Thomistic foundations
+
+# Define universals in the hierarchy of being
+universal Animal: "Living substance with sensation"
+universal Human: "Rational animal" parent Animal
+universal Philosopher: "Human who loves wisdom" parent Human
+
+# Create particulars (instances)
+particular Socrates: Philosopher = "Greek philosopher"
+particular Plato: Philosopher = "Student of Socrates"
+particular Aristotle: Philosopher = "Student of Plato"
+
+# Set categories for Socrates
+category Socrates.substance = "Human being"
+category Socrates.quality = "Wise and questioning"
+category Socrates.relation = "Teacher of Plato"
+category Socrates.location = "Athens"
+category Socrates.action = "Teaching philosophy"
+
+# Set categories for Plato
+category Plato.substance = "Human being"
+category Plato.quality = "Idealist thinker"
+category Plato.relation = "Student of Socrates, teacher of Aristotle"
+category Plato.action = "Founded the Academy"
+
+# Set categories for Aristotle
+category Aristotle.substance = "Human being"
+category Aristotle.quality = "Systematic philosopher"
+category Aristotle.relation = "Student of Plato"
+category Aristotle.action = "Organizing knowledge"
+
+# Create syllogisms for reasoning
+syllogism: "All humans are mortal", "Socrates is human" -> "Socrates is mortal"
+syllogism: "All rational animals can think", "Humans are rational animals" -> "Humans can think"
+syllogism: "All who love wisdom are philosophers", "Socrates loves wisdom" -> "Socrates is a philosopher"
+
+# Use Python for analysis
+python {
+    from world_core import CategoryType
+    
+    print("============================================================")
+    print("PHILOSOPHICAL ANALYSIS")
+    print("============================================================")
+    
+    # Access WORLD particulars from Python
+    philosophers = ['Socrates', 'Plato', 'Aristotle']
+    
+    for name in philosophers:
+        p = world.get_particular(name)
+        if p:
+            print()
+            print(name, p.universal.name)
+            quality = p.get_category(CategoryType.QUALITY)
+            if quality.is_actual():
+                print("  Quality:", quality.value)
+            action = p.get_category(CategoryType.ACTION)
+            if action.is_actual():
+                print("  Action:", action.value)
+    
+    print()
+    print("============================================================")
+    print("The particular>category>potential>actual>cause>universal chain")
+    print("demonstrates the nested hierarchy of being.")
+    print("============================================================")
+}

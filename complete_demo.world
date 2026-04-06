@@ -1,0 +1,311 @@
+# WORLD Demonstration - Complete Feature Showcase
+# This program demonstrates the full power of WORLD programming language
+
+print("=== WORLD Programming Language Demo ===")
+print("World-Order Recursive Language Design")
+print()
+
+# ============================================================================
+# PART 1: UNIVERSALS AND PARTICULARS
+# ============================================================================
+
+print("PART 1: Universals and Particulars")
+print("-" * 40)
+
+# Define universal types
+universal Being {
+    level: "highest",
+    nature: "pure actuality"
+}
+
+universal Substance {
+    level: "intermediate",
+    nature: "persistent existence"
+}
+
+universal Human {
+    essence: "rational animal",
+    mortal: "true",
+    rational: "true"
+}
+
+# Create particulars instantiating universals
+particular socrates = "Socrates" as Human
+particular plato = "Plato" as Human
+particular aristotle = "Aristotle" as Human
+
+print("Created three particulars as instances of Human universal")
+print()
+
+# ============================================================================
+# PART 2: THE TEN CATEGORIES
+# ============================================================================
+
+print("PART 2: The Ten Aristotelian Categories")
+print("-" * 40)
+
+# Apply all ten categories to Socrates
+category socrates.substance is "rational animal"
+category socrates.quantity is 1
+category socrates.quality is "wise"
+category socrates.relation is "teacher of Plato"
+category socrates.position is "standing"
+category socrates.location is "Athens"
+category socrates.time is "470-399 BC"
+category socrates.condition is "healthy"
+category socrates.action is "philosophizing"
+category socrates.passion is "being questioned"
+
+print("Applied all ten categories to Socrates")
+print("  Substance: rational animal")
+print("  Quality: wise")
+print("  Location: Athens")
+print()
+
+# ============================================================================
+# PART 3: ARISTOTELIAN SYLLOGISMS
+# ============================================================================
+
+print("PART 3: Syllogistic Reasoning")
+print("-" * 40)
+
+# Classic Barbara syllogism
+argument {
+    premise: "All humans are mortal",
+    premise: "Socrates is a human",
+    conclude: "Therefore, Socrates is mortal"
+}
+
+print("Syllogism 1: All humans are mortal -> Socrates is mortal")
+
+# Another syllogism
+argument {
+    premise: "All philosophers seek wisdom",
+    premise: "Socrates is a philosopher",
+    conclude: "Therefore, Socrates seeks wisdom"
+}
+
+print("Syllogism 2: All philosophers seek wisdom -> Socrates seeks wisdom")
+
+# Categorical syllogism
+argument {
+    premise: "All rational animals can think",
+    premise: "All humans are rational animals",
+    conclude: "Therefore, all humans can think"
+}
+
+print("Syllogism 3: Humans can think (via rational nature)")
+print()
+
+# ============================================================================
+# PART 4: THE FOUR CAUSES AND ACTUALIZATION
+# ============================================================================
+
+print("PART 4: The Four Causes - From Potential to Actual")
+print("-" * 40)
+
+# Create a potential particular
+particular statue_potential = "block of marble" as Sculpture
+category statue_potential.substance is "marble"
+category statue_potential.quality is "rough"
+
+print("Created potential statue: block of marble")
+
+# Actualize through the four causes
+actualize statue_potential.substance via material with "Carrara marble"
+print("  Material cause: Carrara marble (what it's made of)")
+
+actualize statue_potential.quality via formal with "David"
+print("  Formal cause: David (what it is)")
+
+actualize statue_potential.action via efficient with "Michelangelo"
+print("  Efficient cause: Michelangelo (who made it)")
+
+actualize statue_potential.condition via final with "beauty"
+print("  Final cause: beauty (its purpose)")
+
+print("Statue actualized from potential to actual through four causes")
+print()
+
+# Natural example: acorn to oak
+particular acorn = "seed" as Plant
+
+actualize acorn.substance via material with "organic matter"
+actualize acorn.quality via formal with "oak DNA"
+actualize acorn.action via efficient with "nature"
+actualize acorn.condition via final with "mature oak tree"
+
+print("Natural actualization: acorn -> oak tree")
+print()
+
+# ============================================================================
+# PART 5: COMPUTATION AND LOGIC
+# ============================================================================
+
+print("PART 5: Computation and Conditional Logic")
+print("-" * 40)
+
+# Arithmetic with philosophical grounding
+particular number1 = 7 as Number
+particular number2 = 3 as Number
+
+sum = number1 + number2
+product = number1 * number2
+
+print("Arithmetic operations:")
+print("  7 + 3 =", sum)
+print("  7 * 3 =", product)
+
+# Conditional reasoning
+wisdom_level = 95
+
+if wisdom_level > 90 then
+    status = "philosopher-king"
+else
+    status = "student"
+
+print("Wisdom level:", wisdom_level)
+print("Status:", status)
+
+# Iterative accumulation
+particular knowledge = 0 as Accumulation
+counter = 0
+
+while counter < 5 then
+    knowledge = knowledge + 1
+    counter = counter + 1
+
+print("Knowledge accumulated through iteration:", knowledge)
+print()
+
+# ============================================================================
+# PART 6: CROSS-DOMAIN APPLICATION
+# ============================================================================
+
+print("PART 6: Cross-Domain Data Classification")
+print("-" * 40)
+
+# Define data universals
+universal DataPoint {
+    type: "information",
+    measurable: "true"
+}
+
+# Classify diverse data types
+particular text_data = "The unexamined life is not worth living" as DataPoint
+category text_data.substance is "string"
+category text_data.quality is "philosophical"
+category text_data.quantity is len(text_data)
+
+particular numeric_data = 42 as DataPoint
+category numeric_data.substance is "integer"
+category numeric_data.quality is "numerical"
+category numeric_data.quantity is 42
+
+particular boolean_data = "true" as DataPoint
+category boolean_data.substance is "logical"
+category boolean_data.quality is "binary"
+
+print("Classified multimodal data:")
+print("  Text: philosophical string")
+print("  Numeric: integer 42")
+print("  Boolean: logical value")
+
+# Self-supervised classification
+argument {
+    premise: "All structured data reveals patterns",
+    premise: "This dataset is structured",
+    conclude: "Therefore, this dataset reveals patterns"
+}
+
+print("Applied inductive reasoning for self-supervision")
+print()
+
+# ============================================================================
+# PART 7: THE GREAT CHAIN OF BEING
+# ============================================================================
+
+print("PART 7: The Nested Hierarchy of Being")
+print("-" * 40)
+
+# Demonstrate the hierarchy from lowest to highest
+particular matter = "prime matter" as Being
+category matter.substance is "pure potentiality"
+category matter.quality is "lowest being"
+
+particular plant = "oak tree" as Being
+category plant.substance is "vegetative soul"
+category plant.quality is "living, not sentient"
+
+particular animal = "lion" as Being
+category animal.substance is "sensitive soul"
+category animal.quality is "living and sentient"
+
+particular human = "Socrates" as Being
+category human.substance is "rational soul"
+category human.quality is "living, sentient, and rational"
+
+print("Hierarchy of Being (lowest to highest):")
+print("  1. Prime Matter - pure potentiality")
+print("  2. Plants - vegetative life")
+print("  3. Animals - sensitive life")
+print("  4. Humans - rational life")
+print("  5. [Angels - pure intellect]")
+print("  6. [God - Pure Actuality]")
+print()
+
+# ============================================================================
+# PART 8: METAPHYSICAL DEMONSTRATION
+# ============================================================================
+
+print("PART 8: Connecting Changing to Unchanging")
+print("-" * 40)
+
+# Demonstrate univocity: connecting changing attributes to unchanging properties
+
+particular changing_thing = "river" as Substance
+category changing_thing.substance is "water"
+category changing_thing.quality is "flowing"
+category changing_thing.action is "changing"
+
+# The unchanging form that persists
+category changing_thing.relation is "participates in eternal form of River"
+
+argument {
+    premise: "All changing things participate in unchanging forms",
+    premise: "The river is a changing thing",
+    conclude: "Therefore, the river participates in unchanging forms"
+}
+
+print("The changing river participates in the unchanging Form of River")
+print("Accidents change, but substance persists")
+print("The particular reflects the universal")
+print()
+
+# ============================================================================
+# CONCLUSION
+# ============================================================================
+
+print("=" * 40)
+print("WORLD DEMONSTRATION COMPLETE")
+print("=" * 40)
+print()
+print("Key Principles Demonstrated:")
+print("  1. Universals and Particulars")
+print("  2. Ten Aristotelian Categories")
+print("  3. Syllogistic Logic")
+print("  4. Four Causes (Material, Formal, Efficient, Final)")
+print("  5. Potentiality and Actuality")
+print("  6. Computational Operations")
+print("  7. Cross-Domain Classification")
+print("  8. Hierarchy of Being")
+print("  9. Principle of Univocity")
+print()
+print("WORLD successfully connects:")
+print("  - Changing attributes to unchanging properties")
+print("  - Particular instances to universal types")
+print("  - Created world to Unchanging Creator")
+print("  - Empirical data to metaphysical principles")
+print()
+print("'In the beginning was the Logos...'")
+print("WORLD: Where computation meets contemplation.")

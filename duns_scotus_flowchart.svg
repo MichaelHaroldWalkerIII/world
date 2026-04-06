@@ -1,0 +1,181 @@
+<svg viewBox="0 0 1400 2000" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .title { font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; fill: #1a1a1a; }
+      .heading { font-family: Arial, sans-serif; font-size: 18px; font-weight: bold; fill: #2c3e50; }
+      .text { font-family: Arial, sans-serif; font-size: 14px; fill: #2c3e50; }
+      .small-text { font-family: Arial, sans-serif; font-size: 12px; fill: #34495e; }
+      .box { fill: #e8f4f8; stroke: #2980b9; stroke-width: 2; }
+      .box-primary { fill: #d4e6f1; stroke: #2471a3; stroke-width: 3; }
+      .box-secondary { fill: #fef5e7; stroke: #f39c12; stroke-width: 2; }
+      .box-tertiary { fill: #e8f8f5; stroke: #16a085; stroke-width: 2; }
+      .arrow { stroke: #34495e; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-thick { stroke: #2980b9; stroke-width: 3; fill: none; marker-end: url(#arrowhead-blue); }
+      .label { font-family: Arial, sans-serif; font-size: 11px; fill: #7f8c8d; font-style: italic; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#34495e" />
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#2980b9" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="700" y="35" text-anchor="middle" class="title">Duns Scotus: Univocity of Being &amp; Formal Distinction</text>
+  
+  <!-- Core Problem -->
+  <rect x="450" y="60" width="500" height="90" class="box-primary" rx="5"/>
+  <text x="700" y="85" text-anchor="middle" class="heading">Core Metaphysical Problem</text>
+  <text x="700" y="110" text-anchor="middle" class="text">How can we predicate "being" of both God and creatures</text>
+  <text x="700" y="130" text-anchor="middle" class="text">without equivocation or compromising divine transcendence?</text>
+
+  <!-- Univocity of Being -->
+  <path d="M 700 150 L 700 190" class="arrow-thick"/>
+  
+  <rect x="450" y="190" width="500" height="130" class="box-primary" rx="5"/>
+  <text x="700" y="215" text-anchor="middle" class="heading">UNIVOCITY OF BEING</text>
+  <text x="700" y="240" text-anchor="middle" class="text">"Being" has ONE univocal meaning applicable to:</text>
+  <text x="700" y="260" text-anchor="middle" class="text">• God (infinite being)</text>
+  <text x="700" y="280" text-anchor="middle" class="text">• Creatures (finite being)</text>
+  <text x="700" y="300" text-anchor="middle" class="text">Same concept, different modes of instantiation</text>
+
+  <!-- Branch to three key implications -->
+  <path d="M 500 320 L 500 370" class="arrow"/>
+  <path d="M 700 320 L 700 370" class="arrow-thick"/>
+  <path d="M 900 320 L 900 370" class="arrow"/>
+
+  <!-- Left: Transcendentals -->
+  <rect x="50" y="370" width="380" height="100" class="box-secondary" rx="5"/>
+  <text x="240" y="395" text-anchor="middle" class="heading">Transcendentals</text>
+  <text x="240" y="420" text-anchor="middle" class="small-text">Being, One, True, Good apply univocally</text>
+  <text x="240" y="437" text-anchor="middle" class="small-text">to all beings but with different intensities</text>
+  <text x="240" y="454" text-anchor="middle" class="small-text">God = infinitely good; Creatures = finitely good</text>
+
+  <!-- Center: Formal Distinction -->
+  <rect x="470" y="370" width="460" height="100" class="box-primary" rx="5"/>
+  <text x="700" y="395" text-anchor="middle" class="heading">FORMAL DISTINCTION (distinctio formalis)</text>
+  <text x="700" y="420" text-anchor="middle" class="text">Between identity and conceptual distinction:</text>
+  <text x="700" y="440" text-anchor="middle" class="text">Real unity BUT non-identity of formal aspects</text>
+  <text x="700" y="460" text-anchor="middle" class="small-text">Ex natura rei - "from the nature of the thing"</text>
+
+  <!-- Right: Natural Theology -->
+  <rect x="970" y="370" width="380" height="100" class="box-secondary" rx="5"/>
+  <text x="1160" y="395" text-anchor="middle" class="heading">Natural Theology Enabled</text>
+  <text x="1160" y="420" text-anchor="middle" class="small-text">Reason can grasp proper concepts of God</text>
+  <text x="1160" y="437" text-anchor="middle" class="small-text">Not merely analogical or negative</text>
+  <text x="1160" y="454" text-anchor="middle" class="small-text">True positive knowledge of divine attributes</text>
+
+  <!-- Three Types of Distinction -->
+  <path d="M 700 470 L 700 520" class="arrow-thick"/>
+  
+  <rect x="450" y="520" width="500" height="50" class="box" rx="5"/>
+  <text x="700" y="545" text-anchor="middle" class="heading">THREE TYPES OF DISTINCTION</text>
+
+  <path d="M 550 570 L 300 620" class="arrow"/>
+  <path d="M 700 570 L 700 620" class="arrow-thick"/>
+  <path d="M 850 570 L 1100 620" class="arrow"/>
+
+  <!-- Real Distinction -->
+  <rect x="50" y="620" width="340" height="130" class="box-tertiary" rx="5"/>
+  <text x="220" y="645" text-anchor="middle" class="heading">1. Real Distinction</text>
+  <text x="220" y="665" text-anchor="middle" class="small-text">(distinctio realis)</text>
+  <text x="220" y="690" text-anchor="middle" class="small-text">• Between actually separable things</text>
+  <text x="220" y="707" text-anchor="middle" class="small-text">• Can exist independently</text>
+  <text x="220" y="724" text-anchor="middle" class="small-text">Example: Substance and accident,</text>
+  <text x="220" y="741" text-anchor="middle" class="small-text">Soul and body, Peter and Paul</text>
+
+  <!-- Formal Distinction (detailed) -->
+  <rect x="430" y="620" width="540" height="210" class="box-primary" rx="5"/>
+  <text x="700" y="645" text-anchor="middle" class="heading">2. FORMAL DISTINCTION</text>
+  <text x="700" y="665" text-anchor="middle" class="small-text">(distinctio formalis a parte rei)</text>
+  <text x="700" y="690" text-anchor="middle" class="text">• Not really distinct (same entity)</text>
+  <text x="700" y="710" text-anchor="middle" class="text">• Not merely conceptual (mind-independent)</text>
+  <text x="700" y="730" text-anchor="middle" class="text">• Distinct formalities/aspects in one reality</text>
+  <text x="700" y="755" text-anchor="middle" class="small-text">Key: Based on thing's NATURE, not mind's activity</text>
+  <text x="700" y="780" text-anchor="middle" class="small-text">Examples:</text>
+  <text x="700" y="797" text-anchor="middle" class="small-text">• Divine attributes (wisdom ≠ justice in God)</text>
+  <text x="700" y="814" text-anchor="middle" class="small-text">• Genus and differentia in definition</text>
+
+  <!-- Rational Distinction -->
+  <rect x="1010" y="620" width="340" height="130" class="box-tertiary" rx="5"/>
+  <text x="1180" y="645" text-anchor="middle" class="heading">3. Distinction of Reason</text>
+  <text x="1180" y="665" text-anchor="middle" class="small-text">(distinctio rationis)</text>
+  <text x="1180" y="690" text-anchor="middle" class="small-text">• Purely mental/conceptual</text>
+  <text x="1180" y="707" text-anchor="middle" class="small-text">• No basis in reality</text>
+  <text x="1180" y="724" text-anchor="middle" class="small-text">Example: "Morning Star" and</text>
+  <text x="1180" y="741" text-anchor="middle" class="small-text">"Evening Star" (both = Venus)</text>
+
+  <!-- Application to Divine Attributes -->
+  <path d="M 700 830 L 700 880" class="arrow-thick"/>
+  
+  <rect x="380" y="880" width="640" height="150" class="box-secondary" rx="5"/>
+  <text x="700" y="905" text-anchor="middle" class="heading">APPLICATION: Divine Attributes</text>
+  <text x="700" y="930" text-anchor="middle" class="text">God's essence is absolutely simple (one reality)</text>
+  <text x="700" y="950" text-anchor="middle" class="text">BUT wisdom, justice, mercy, power are formally distinct:</text>
+  <text x="700" y="975" text-anchor="middle" class="small-text">• Not really separable (divine simplicity preserved)</text>
+  <text x="700" y="992" text-anchor="middle" class="small-text">• Not just our concepts (objectively grounded)</text>
+  <text x="700" y="1009" text-anchor="middle" class="small-text">• Each formality has its own intelligible content</text>
+
+  <!-- Application to Creatures -->
+  <path d="M 700 1030 L 700 1080" class="arrow-thick"/>
+  
+  <rect x="380" y="1080" width="640" height="200" class="box-secondary" rx="5"/>
+  <text x="700" y="1105" text-anchor="middle" class="heading">APPLICATION: Creatures &amp; Properties</text>
+  <text x="700" y="1135" text-anchor="middle" class="text">Common Nature vs. Haecceity (Thisness)</text>
+  <text x="700" y="1160" text-anchor="middle" class="small-text">In each individual substance:</text>
+  <text x="700" y="1180" text-anchor="middle" class="small-text">• Common nature (e.g., "humanity") - formally distinct from</text>
+  <text x="700" y="1197" text-anchor="middle" class="small-text">• Haecceity (the "thisness" making this individual THIS one)</text>
+  <text x="700" y="1220" text-anchor="middle" class="small-text">Both exist in ONE being, not really separable,</text>
+  <text x="700" y="1237" text-anchor="middle" class="small-text">but formally distinct aspects grounded in the thing's nature</text>
+  <text x="700" y="1260" text-anchor="middle" class="small-text">Example: Socrates = humanity + Socratic haecceity</text>
+
+  <!-- Key Distinctions Clarified -->
+  <path d="M 700 1280 L 700 1330" class="arrow-thick"/>
+  
+  <rect x="200" y="1330" width="1000" height="180" class="box" rx="5"/>
+  <text x="700" y="1355" text-anchor="middle" class="heading">Formal Distinction: Key Characteristics</text>
+  
+  <rect x="230" y="1370" width="440" height="130" class="box-tertiary" rx="3"/>
+  <text x="450" y="1390" text-anchor="middle" class="small-text" font-weight="bold">What It IS:</text>
+  <text x="450" y="1410" text-anchor="middle" class="small-text">✓ Objective (ex natura rei)</text>
+  <text x="450" y="1427" text-anchor="middle" class="small-text">✓ Mind-independent foundation</text>
+  <text x="450" y="1444" text-anchor="middle" class="small-text">✓ Prior to intellectual activity</text>
+  <text x="450" y="1461" text-anchor="middle" class="small-text">✓ Between formalities/aspects</text>
+  <text x="450" y="1478" text-anchor="middle" class="small-text">✓ In one identical reality</text>
+
+  <rect x="730" y="1370" width="440" height="130" class="box-tertiary" rx="3"/>
+  <text x="950" y="1390" text-anchor="middle" class="small-text" font-weight="bold">What It is NOT:</text>
+  <text x="950" y="1410" text-anchor="middle" class="small-text">✗ Real separation</text>
+  <text x="950" y="1427" text-anchor="middle" class="small-text">✗ Potential independent existence</text>
+  <text x="950" y="1444" text-anchor="middle" class="small-text">✗ Merely conceptual/nominal</text>
+  <text x="950" y="1461" text-anchor="middle" class="small-text">✗ Created by the mind</text>
+  <text x="950" y="1478" text-anchor="middle" class="small-text">✗ Violates simplicity/unity</text>
+
+  <!-- Philosophical Implications -->
+  <path d="M 700 1510 L 700 1560" class="arrow-thick"/>
+  
+  <rect x="200" y="1560" width="1000" height="140" class="box-primary" rx="5"/>
+  <text x="700" y="1585" text-anchor="middle" class="heading">PHILOSOPHICAL IMPLICATIONS</text>
+  <text x="700" y="1615" text-anchor="middle" class="text">1. Preserves divine simplicity while affirming real distinction of attributes</text>
+  <text x="700" y="1635" text-anchor="middle" class="text">2. Enables positive knowledge of God via univocal concepts</text>
+  <text x="700" y="1655" text-anchor="middle" class="text">3. Explains how universals exist in particulars without nominalism</text>
+  <text x="700" y="1675" text-anchor="middle" class="text">4. Grounds individuation in haecceity, not just matter or accidents</text>
+
+  <!-- Summary Box -->
+  <rect x="150" y="1730" width="1100" height="240" class="box-secondary" rx="5"/>
+  <text x="700" y="1760" text-anchor="middle" class="heading">SUMMARY: The Scotist Solution</text>
+  
+  <text x="700" y="1795" text-anchor="middle" class="text" font-weight="bold">UNIVOCITY ensures:</text>
+  <text x="700" y="1815" text-anchor="middle" class="small-text">Our concepts of "being," "good," etc. apply to God and creatures in the same sense</text>
+  <text x="700" y="1832" text-anchor="middle" class="small-text">(avoiding equivocation that would make God unknowable)</text>
+  
+  <text x="700" y="1862" text-anchor="middle" class="text" font-weight="bold">FORMAL DISTINCTION explains:</text>
+  <text x="700" y="1882" text-anchor="middle" class="small-text">How multiple attributes/properties coexist in one simple being</text>
+  <text x="700" y="1899" text-anchor="middle" class="small-text">They are not really separate (preserving unity &amp; simplicity)</text>
+  <text x="700" y="1916" text-anchor="middle" class="small-text">They are not merely conceptual (grounding real knowledge)</text>
+  <text x="700" y="1933" text-anchor="middle" class="small-text">They are formally distinct formalities ex natura rei</text>
+  
+  <text x="700" y="1958" text-anchor="middle" class="small-text" font-style="italic">(from the nature of the thing itself)</text>
+
+</svg>

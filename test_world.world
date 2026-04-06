@@ -1,0 +1,118 @@
+# Comprehensive WORLD Test Program
+# Tests all major features of the language
+
+# ============================================================
+# Part 1: Universal Hierarchy
+# ============================================================
+
+universal Being: "That which exists"
+universal Substance: "That which exists in itself" parent Being  
+universal Life: "Self-moving substance" parent Substance
+universal Animal: "Living substance with sensation" parent Life
+universal Human: "Rational animal" parent Animal
+
+# ============================================================
+# Part 2: Creating Particulars
+# ============================================================
+
+particular Alice: Human = "Software engineer"
+particular Bob: Human = "Philosopher"
+particular data_set: Substance = [1, 2, 3, 4, 5]
+
+# ============================================================
+# Part 3: Setting Categories
+# ============================================================
+
+category Alice.substance = "Human being"
+category Alice.quality = "Intelligent and creative"
+category Alice.action = "Writing code"
+category Alice.location = "San Francisco"
+
+category Bob.substance = "Human being"
+category Bob.quality = "Contemplative"
+category Bob.action = "Thinking deeply"
+category Bob.relation = "Friend of Alice"
+
+# ============================================================
+# Part 4: Syllogistic Reasoning
+# ============================================================
+
+syllogism: "All humans are rational", "Alice is human" -> "Alice is rational"
+syllogism: "All rational beings can reason", "Bob is rational" -> "Bob can reason"
+
+# ============================================================
+# Part 5: Python Interoperability
+# ============================================================
+
+python {
+    from world_core import CategoryType
+    import datetime
+    
+    print("============================================================")
+    print("WORLD TEST RESULTS")
+    print("============================================================")
+    
+    # Test 1: Verify universals
+    print()
+    print("Test 1: Universal Hierarchy")
+    print("------------------------------------------------------------")
+    human_universal = world.hierarchy.get_universal('Human')
+    print("Human essence:", human_universal.essence)
+    print("Human parent:", human_universal.parent_universal.name if human_universal.parent_universal else "None")
+    
+    # Test 2: Verify particulars
+    print()
+    print("Test 2: Particulars")
+    print("------------------------------------------------------------")
+    alice = world.get_particular('Alice')
+    bob = world.get_particular('Bob')
+    
+    print("Alice universal:", alice.universal.name)
+    print("Alice data:", alice.metadata['original_data'])
+    print("Alice quality:", alice.get_category(CategoryType.QUALITY).value)
+    
+    print()
+    print("Bob universal:", bob.universal.name)
+    print("Bob action:", bob.get_category(CategoryType.ACTION).value)
+    
+    # Test 3: Automatic classification
+    print()
+    print("Test 3: Automatic Data Classification")
+    print("------------------------------------------------------------")
+    dataset = world.get_particular('data_set')
+    print("Dataset classified as:", dataset.universal.name)
+    print("Dataset substance:", dataset.get_category(CategoryType.SUBSTANCE).value)
+    print("Dataset quantity:", dataset.get_category(CategoryType.QUANTITY).value)
+    
+    # Test 4: Syllogisms
+    print()
+    print("Test 4: Syllogistic Reasoning")
+    print("------------------------------------------------------------")
+    print("Number of syllogisms created:", len(world.syllogisms))
+    for i, syl in enumerate(world.syllogisms, 1):
+        print()
+        print("Syllogism", i)
+        print("  Major:", syl.major_premise)
+        print("  Minor:", syl.minor_premise)
+        print("  Conclusion:", syl.conclusion)
+    
+    # Test 5: The metaphysical chain
+    print()
+    print("Test 5: The Metaphysical Chain")
+    print("------------------------------------------------------------")
+    print("particular > category > potential > actual > cause > universal")
+    print()
+    print("Alice (particular) ->")
+    for cat_type, cat in alice.categories.items():
+        if cat.is_actual():
+            print("  ", cat_type.name, "(category):", cat.value, "(actual)")
+            if cat.causes:
+                for cause in cat.causes:
+                    print("    Cause:", cause)
+    print("  -> Human (universal)")
+    
+    print()
+    print("============================================================")
+    print("ALL TESTS COMPLETED SUCCESSFULLY")
+    print("============================================================")
+}

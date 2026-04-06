@@ -1,0 +1,26 @@
+# Hello World in WORLD
+# The simplest possible WORLD program
+
+universal Greeting: "Expression of goodwill"
+
+particular hello: Greeting = "Hello, World!"
+
+category hello.quality = "Friendly"
+category hello.action = "Welcoming"
+
+python {
+    from world_core import CategoryType
+    
+    greeting = world.get_particular('hello')
+    message = greeting.metadata['original_data']
+    
+    print("============================================================")
+    print(message)
+    print("============================================================")
+    print()
+    print("This particular has essence:", greeting.universal.essence)
+    print("Quality:", greeting.get_category(CategoryType.QUALITY).value)
+    print("Action:", greeting.get_category(CategoryType.ACTION).value)
+}
+
+syllogism: "All greetings express goodwill", "Hello is a greeting" -> "Hello expresses goodwill"

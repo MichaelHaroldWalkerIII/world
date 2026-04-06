@@ -1,0 +1,9 @@
+universal Dog: "Domesticated canine"
+particular Fido: Dog = "Golden Retriever"
+category Fido.quality = "Friendly"
+
+python {
+    from world_core import CategoryType
+    dog = world.get_particular('Fido')
+    print("Dog's quality:", dog.get_category(CategoryType.QUALITY).value)
+}

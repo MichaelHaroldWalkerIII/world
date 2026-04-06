@@ -1,0 +1,290 @@
+# Interactive Molecular Biology Knowledge System
+# Processes user input and classifies it using biological reasoning
+
+# ==============================================================================
+# BUILD THE BIOLOGY ONTOLOGY
+# ==============================================================================
+
+universal Molecule: "Chemical structure with specific properties"
+universal Biomolecule: "Molecule in living systems" parent Molecule
+universal Protein: "Amino acid polymer" parent Biomolecule
+universal Enzyme: "Catalytic protein" parent Protein
+universal DNA: "Genetic information molecule" parent Biomolecule
+universal RNA: "Transcribed genetic information" parent Biomolecule
+universal Lipid: "Hydrophobic molecule" parent Biomolecule
+universal Carbohydrate: "Sugar molecule" parent Biomolecule
+
+universal Organism: "Living system"
+universal Cell: "Basic unit of life" parent Organism
+universal Bacterium: "Single-celled prokaryote" parent Cell
+universal Eukaryote: "Cell with nucleus" parent Cell
+
+# Load some reference knowledge
+particular hemoglobin: Protein = "Oxygen transport protein"
+particular dna_polymerase: Enzyme = "DNA replication enzyme"
+particular glucose: Carbohydrate = "Simple sugar"
+particular cholesterol: Lipid = "Membrane component"
+
+category hemoglobin.action = "Transporting oxygen"
+category hemoglobin.quality = "Binds oxygen"
+category dna_polymerase.action = "Synthesizing DNA"
+category glucose.action = "Providing energy"
+category cholesterol.action = "Forming membranes"
+
+# Establish biological rules
+syllogism: "All enzymes catalyze reactions", "DNA polymerase is an enzyme" -> "DNA polymerase catalyzes reactions"
+syllogism: "All proteins are made of amino acids", "Hemoglobin is a protein" -> "Hemoglobin is made of amino acids"
+syllogism: "All biomolecules have biological function", "Glucose is a biomolecule" -> "Glucose has biological function"
+
+# ==============================================================================
+# INTERACTIVE CLASSIFICATION SYSTEM
+# ==============================================================================
+
+python {
+    from world_core import CategoryType, Actuality
+    import sys
+    
+    print("======================================================================")
+    print("INTERACTIVE MOLECULAR BIOLOGY KNOWLEDGE SYSTEM")
+    print("======================================================================")
+    print("\nKnowledge Base Loaded:")
+    print(f"  • {len(world.hierarchy.universals)} biological concepts defined")
+    print(f"  • {len(world.particulars)} reference molecules loaded")
+    print(f"  • {len(world.syllogisms)} biological rules established")
+    
+    print("\n======================================================================")
+    print("REFERENCE MOLECULES:")
+    print("======================================================================")
+    
+    for name, p in world.particulars.items():
+        action = p.get_category(CategoryType.ACTION)
+        if action.is_actual():
+            print(f"  • {name}: {p.universal.name} - {action.value}")
+    
+    print("\n======================================================================")
+    print("ENTER A BIOLOGICAL ENTITY TO CLASSIFY")
+    print("======================================================================")
+    print("\nExamples:")
+    print("  • insulin")
+    print("  • ATP")
+    print("  • ribozyme")
+    print("  • collagen")
+    print("  • E. coli")
+    print("  • [or describe your own]")
+    print("\nType your input below:")
+    print("======================================================================\n")
+    
+    # Get user input
+    user_input = input("> ").strip()
+    
+    if not user_input:
+        print("No input provided. Exiting.")
+        sys.exit(0)
+    
+    print(f"\n======================================================================")
+    print(f"ANALYZING: {user_input}")
+    print("======================================================================")
+    
+    # Ask user to help classify
+    print("\nWhat type of biological entity is this?")
+    print("  1. Enzyme (catalytic protein)")
+    print("  2. Protein (non-enzymatic)")
+    print("  3. DNA")
+    print("  4. RNA")
+    print("  5. Lipid")
+    print("  6. Carbohydrate")
+    print("  7. Cell/Organism")
+    print("  8. Let WORLD auto-classify")
+    
+    choice = input("\nEnter number (1-8): ").strip()
+    
+    # Map choice to universal type
+    type_map = {
+        '1': ('Enzyme', 'Catalytic protein'),
+        '2': ('Protein', 'Amino acid polymer'),
+        '3': ('DNA', 'Genetic information molecule'),
+        '4': ('RNA', 'Transcribed genetic information'),
+        '5': ('Lipid', 'Hydrophobic molecule'),
+        '6': ('Carbohydrate', 'Sugar molecule'),
+        '7': ('Cell', 'Basic unit of life'),
+    }
+    
+    if choice in type_map:
+        bio_type, essence = type_map[choice]
+    else:
+        # Auto-classify based on keywords
+        user_input_lower = user_input.lower()
+        
+        if 'ase' in user_input_lower or 'enzyme' in user_input_lower:
+            bio_type = 'Enzyme'
+        elif 'insulin' in user_input_lower or 'collagen' in user_input_lower or 'hemoglobin' in user_input_lower or 'antibody' in user_input_lower:
+            bio_type = 'Protein'
+        elif 'dna' in user_input_lower:
+            bio_type = 'DNA'
+        elif 'rna' in user_input_lower:
+            bio_type = 'RNA'
+        elif 'atp' in user_input_lower or 'glucose' in user_input_lower or 'sugar' in user_input_lower:
+            bio_type = 'Carbohydrate'
+        elif 'lipid' in user_input_lower or 'cholesterol' in user_input_lower or 'fat' in user_input_lower:
+            bio_type = 'Lipid'
+        elif 'cell' in user_input_lower or 'coli' in user_input_lower or 'bacteria' in user_input_lower:
+            bio_type = 'Cell'
+        else:
+            bio_type = 'Protein'  # Default guess
+        
+        essence = world.hierarchy.get_universal(bio_type).essence
+    
+    # Create particular
+    particular = world.create_particular(f'user_{user_input}', bio_type, user_input)
+    
+    # Set categories based on biological knowledge
+    particular.set_category(CategoryType.SUBSTANCE, bio_type, Actuality.ACTUAL)
+    particular.set_category(CategoryType.QUALITY, f"Biological {bio_type.lower()}", Actuality.ACTUAL)
+    
+    # Infer function based on type
+    if bio_type == 'Enzyme':
+        particular.set_category(CategoryType.ACTION, "Catalyzing biochemical reaction", Actuality.ACTUAL)
+    elif bio_type == 'Protein':
+        particular.set_category(CategoryType.ACTION, "Performing biological function", Actuality.ACTUAL)
+    elif bio_type in ['DNA', 'RNA']:
+        particular.set_category(CategoryType.ACTION, "Storing/transmitting genetic information", Actuality.ACTUAL)
+    elif bio_type == 'Lipid':
+        particular.set_category(CategoryType.ACTION, "Forming membranes or storing energy", Actuality.ACTUAL)
+    elif bio_type == 'Carbohydrate':
+        particular.set_category(CategoryType.ACTION, "Providing energy or structure", Actuality.ACTUAL)
+    elif bio_type in ['Cell', 'Bacterium']:
+        particular.set_category(CategoryType.ACTION, "Carrying out life processes", Actuality.ACTUAL)
+    
+    print("\n1. CLASSIFICATION RESULTS:")
+    print("   --------------------------------------------------------------------")
+    print(f"   Input: {user_input}")
+    print(f"   Universal Type: {particular.universal.name}")
+    print(f"   Essence: {particular.universal.essence}")
+    
+    print("\n2. CATEGORICAL ANALYSIS:")
+    print("   --------------------------------------------------------------------")
+    for cat_type, cat in particular.categories.items():
+        if cat.is_actual():
+            print(f"   {cat_type.name}: {cat.value}")
+    
+    print("\n3. INHERITANCE CHAIN:")
+    print("   --------------------------------------------------------------------")
+    current = particular.universal
+    chain = []
+    while current:
+        chain.append(current)
+        current = current.parent_universal
+    
+    for i, universal in enumerate(chain):
+        if i == 0:
+            indent = ""
+        elif i == 1:
+            indent = "  "
+        elif i == 2:
+            indent = "    "
+        elif i == 3:
+            indent = "      "
+        else:
+            indent = "        "
+        print(f"   {indent}└─ {universal.name}: {universal.essence}")
+    
+    print("\n4. BIOLOGICAL INFERENCES:")
+    print("   --------------------------------------------------------------------")
+    
+    # Build syllogisms about the user input
+    if bio_type == 'Enzyme':
+        major = "All enzymes catalyze biochemical reactions"
+        minor = f"{user_input} is an enzyme"
+        conclusion = f"{user_input} catalyzes biochemical reactions"
+        world.create_syllogism(major, minor, conclusion)
+        print(f"   • {conclusion}")
+        print(f"     (because: {major})")
+        
+        major2 = "All enzymes are proteins"
+        minor2 = f"{user_input} is an enzyme"
+        conclusion2 = f"{user_input} is a protein"
+        world.create_syllogism(major2, minor2, conclusion2)
+        print(f"   • {conclusion2}")
+        print(f"     (because: {major2})")
+        
+    elif bio_type == 'Protein':
+        major = "All proteins are made of amino acids"
+        minor = f"{user_input} is a protein"
+        conclusion = f"{user_input} is made of amino acids"
+        world.create_syllogism(major, minor, conclusion)
+        print(f"   • {conclusion}")
+        print(f"     (because: {major})")
+        
+        major2 = "All proteins fold into 3D structures"
+        minor2 = f"{user_input} is a protein"
+        conclusion2 = f"{user_input} folds into a 3D structure"
+        world.create_syllogism(major2, minor2, conclusion2)
+        print(f"   • {conclusion2}")
+        print(f"     (because: {major2})")
+        
+    elif bio_type in ['DNA', 'RNA']:
+        major = "All nucleic acids store genetic information"
+        minor = f"{user_input} is a nucleic acid"
+        conclusion = f"{user_input} stores genetic information"
+        world.create_syllogism(major, minor, conclusion)
+        print(f"   • {conclusion}")
+        print(f"     (because: {major})")
+        
+    elif bio_type == 'Carbohydrate':
+        major = "All carbohydrates provide energy or structure"
+        minor = f"{user_input} is a carbohydrate"
+        conclusion = f"{user_input} provides energy or structure"
+        world.create_syllogism(major, minor, conclusion)
+        print(f"   • {conclusion}")
+        print(f"     (because: {major})")
+    
+    # Universal biological principle
+    if bio_type in ['Protein', 'Enzyme', 'DNA', 'RNA', 'Lipid', 'Carbohydrate']:
+        major = "All biomolecules serve biological functions"
+        minor = f"{user_input} is a biomolecule"
+        conclusion = f"{user_input} serves a biological function"
+        world.create_syllogism(major, minor, conclusion)
+        print(f"   • {conclusion}")
+        print(f"     (because: {major})")
+    
+    print("\n5. PREDICTIVE KNOWLEDGE:")
+    print("   --------------------------------------------------------------------")
+    print(f"   Based on classification as {bio_type}, we predict:")
+    
+    if bio_type == 'Enzyme':
+        print("   • Has an active site that binds substrates")
+        print("   • Lowers activation energy of reactions")
+        print("   • Can be regulated by inhibitors/activators")
+        print("   • Is highly specific for its substrate")
+    elif bio_type == 'Protein':
+        print("   • Has primary, secondary, tertiary structure")
+        print("   • Can be denatured by heat or pH changes")
+        print("   • May require cofactors or prosthetic groups")
+        print("   • Synthesized by ribosomes")
+    elif bio_type == 'DNA':
+        print("   • Contains genetic code in base sequences")
+        print("   • Forms double helix structure")
+        print("   • Replicates semi-conservatively")
+        print("   • Subject to mutations")
+    elif bio_type == 'Carbohydrate':
+        print("   • Contains carbon, hydrogen, oxygen")
+        print("   • Can be simple or complex")
+        print("   • May serve structural or energy roles")
+        print("   • Broken down through glycolysis")
+    elif bio_type == 'Cell':
+        print("   • Has a membrane boundary")
+        print("   • Contains genetic material")
+        print("   • Carries out metabolism")
+        print("   • Can reproduce")
+    
+    print("\n======================================================================")
+    print("ANALYSIS COMPLETE")
+    print("======================================================================")
+    print(f"\nTotal knowledge:")
+    print(f"  • Universals: {len(world.hierarchy.universals)}")
+    print(f"  • Particulars: {len(world.particulars)}")
+    print(f"  • Syllogisms: {len(world.syllogisms)}")
+    print("\nThe particular has been classified through:")
+    print("  SUBSTANCE → CATEGORIES → CAUSES → UNIVERSAL → INFERENCES")
+    print("======================================================================")
+}

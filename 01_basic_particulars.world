@@ -1,0 +1,33 @@
+# Example 1: Basic Particulars and Categories
+# Demonstrates the foundation of WORLD: particulars with Aristotelian categories
+
+# Create a particular - a concrete individual instance
+particular socrates = "Socrates"
+
+# Classify it as a universal type
+particular socrates_person = "Socrates" as Human
+
+# Set categories for the particular
+category socrates_person.substance is "rational animal"
+category socrates_person.quality is "mortal"
+category socrates_person.quantity is 1
+category socrates_person.location is "Athens"
+category socrates_person.time is "470-399 BC"
+
+# Create another particular
+particular plato = "Plato" as Human
+category plato.substance is "rational animal"
+category plato.quality is "mortal"
+category plato.relation is "student of Socrates"
+
+# Demonstrate potential and actual
+particular acorn = "acorn" as Plant
+category acorn.substance is "seed"
+
+# Actualize the potential through causation
+actualize acorn.substance via formal with "oak tree"
+actualize acorn.quality via final with "mature tree"
+
+print("Socrates is classified as:", socrates_person)
+print("Plato's relation:", "student of Socrates")
+print("The acorn has been actualized through formal and final causation")

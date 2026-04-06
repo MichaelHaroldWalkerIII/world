@@ -1,0 +1,634 @@
+# Advanced Biological Hierarchy Classifier
+# Uses WORLD's full inferential machinery with proper reasoning
+
+# ==============================================================================
+# COMPLETE BIOLOGICAL ONTOLOGY - Nested Hierarchy
+# ==============================================================================
+
+# Top level - Chemistry
+universal Molecule: "Chemical compound"
+universal Biomolecule: "Biologically active molecule" parent Molecule
+
+# Nucleic Acids Branch
+universal NucleicAcid: "Genetic polymer" parent Biomolecule
+universal DNA: "Deoxyribonucleic acid" parent NucleicAcid
+universal RNA: "Ribonucleic acid" parent NucleicAcid
+universal mRNA: "Messenger RNA" parent RNA
+universal tRNA: "Transfer RNA" parent RNA
+universal rRNA: "Ribosomal RNA" parent RNA
+
+# Protein Branch
+universal Protein: "Amino acid polymer" parent Biomolecule
+universal Enzyme: "Catalytic protein" parent Protein
+universal StructuralProtein: "Support protein" parent Protein
+universal TransportProtein: "Carrier protein" parent Protein
+universal RegulatoryProtein: "Control protein" parent Protein
+
+# Enzyme Sub-types
+universal Hydrolase: "Water-using enzyme" parent Enzyme
+universal Oxidoreductase: "Redox enzyme" parent Enzyme
+universal Transferase: "Group transfer enzyme" parent Enzyme
+universal Ligase: "Bonding enzyme" parent Enzyme
+universal Lyase: "Elimination enzyme" parent Enzyme
+universal Isomerase: "Rearrangement enzyme" parent Enzyme
+
+# Carbohydrate Branch
+universal Carbohydrate: "Sugar and starch molecule" parent Biomolecule
+universal Monosaccharide: "Simple sugar" parent Carbohydrate
+universal Disaccharide: "Two-sugar compound" parent Carbohydrate
+universal Polysaccharide: "Sugar polymer" parent Carbohydrate
+
+# Lipid Branch
+universal Lipid: "Hydrophobic molecule" parent Biomolecule
+universal Fatty_Acid: "Carboxylic acid chain" parent Lipid
+universal Phospholipid: "Membrane lipid" parent Lipid
+universal Steroid: "Four-ring structure" parent Lipid
+
+# Organisms - Expanded Hierarchy
+universal Organism: "Living entity"
+universal Microorganism: "Microscopic organism" parent Organism
+universal Multicellular: "Multi-celled organism" parent Organism
+
+# Microorganisms
+universal Cell: "Basic life unit" parent Microorganism
+universal Prokaryote: "No nucleus cell" parent Cell
+universal Eukaryote: "Nucleus-containing cell" parent Cell
+universal Bacterium: "Bacterial cell" parent Prokaryote
+universal ArchaeaCell: "Archaea cell" parent Prokaryote
+universal Yeast: "Fungal cell" parent Eukaryote
+
+# Plants
+universal Plant: "Photosynthetic organism" parent Multicellular
+universal Tree: "Woody plant" parent Plant
+universal Flower: "Flowering plant" parent Plant
+universal Grass: "Herbaceous plant" parent Plant
+
+# Animals
+universal Animal: "Motile heterotroph" parent Multicellular
+universal Invertebrate: "No backbone animal" parent Animal
+universal Vertebrate: "Backbone animal" parent Animal
+
+# Vertebrate classes
+universal Fish: "Aquatic vertebrate" parent Vertebrate
+universal Amphibian: "Dual-life vertebrate" parent Vertebrate
+universal Reptile: "Scaled vertebrate" parent Vertebrate
+universal Bird: "Feathered vertebrate" parent Vertebrate
+universal Mammal: "Milk-producing vertebrate" parent Vertebrate
+
+# Mammal orders
+universal Primate: "Grasping mammal" parent Mammal
+universal Carnivore: "Meat-eating mammal" parent Mammal
+universal Herbivore: "Plant-eating mammal" parent Mammal
+universal Rodent: "Gnawing mammal" parent Mammal
+universal Marsupial: "Pouched mammal" parent Mammal
+universal Cetacean: "Marine mammal" parent Mammal
+
+# ==============================================================================
+# TRAINING DATA - Reference Molecules
+# ==============================================================================
+
+# Proteins
+particular hemoglobin: TransportProtein = "oxygen carrier"
+particular myoglobin: TransportProtein = "muscle oxygen storage"
+particular insulin: RegulatoryProtein = "blood sugar hormone"
+particular collagen: StructuralProtein = "connective tissue"
+particular actin: StructuralProtein = "muscle fiber protein"
+particular keratin: StructuralProtein = "hair and nail protein"
+
+# Enzymes
+particular catalase: Oxidoreductase = "hydrogen peroxide breakdown"
+particular amylase: Hydrolase = "starch digestion"
+particular dna_polymerase: Transferase = "DNA synthesis"
+particular ligase: Ligase = "DNA repair"
+particular protease: Hydrolase = "protein digestion"
+particular lactase: Hydrolase = "lactose breakdown"
+particular kinase: Transferase = "phosphorylation"
+
+# Nucleic Acids
+particular genomic_dna: DNA = "chromosomal DNA"
+particular plasmid_dna: DNA = "circular DNA"
+particular messenger_rna: mRNA = "protein template"
+particular transfer_rna: tRNA = "amino acid carrier"
+particular ribosomal_rna: rRNA = "ribosome component"
+
+# Carbohydrates
+particular glucose: Monosaccharide = "blood sugar"
+particular fructose: Monosaccharide = "fruit sugar"
+particular sucrose: Disaccharide = "table sugar"
+particular lactose: Disaccharide = "milk sugar"
+particular starch: Polysaccharide = "plant storage"
+particular glycogen: Polysaccharide = "animal storage"
+particular cellulose: Polysaccharide = "plant structure"
+particular atp: Monosaccharide = "energy currency"
+particular adp: Monosaccharide = "low energy form"
+
+# Lipids
+particular cholesterol: Steroid = "membrane component"
+particular testosterone: Steroid = "male hormone"
+particular estrogen: Steroid = "female hormone"
+particular palmitic_acid: Fatty_Acid = "saturated fat"
+particular oleic_acid: Fatty_Acid = "unsaturated fat"
+
+# Organisms
+particular ecoli: Bacterium = "E. coli bacteria"
+particular yeast_cell: Yeast = "baker's yeast"
+particular human: Primate = "Homo sapiens"
+particular dog: Carnivore = "Canis familiaris"
+particular cat: Carnivore = "Felis catus"
+particular lion: Carnivore = "Panthera leo"
+particular koala: Marsupial = "Phascolarctos cinereus"
+particular kangaroo: Marsupial = "Macropus"
+particular mouse: Rodent = "Mus musculus"
+particular cow: Herbivore = "Bos taurus"
+particular horse: Herbivore = "Equus caballus"
+particular elephant: Herbivore = "Loxodonta"
+particular whale: Cetacean = "Cetacea"
+particular dolphin: Cetacean = "Delphinus"
+particular eagle: Bird = "Aquila"
+particular parrot: Bird = "Psittaciformes"
+particular snake: Reptile = "Serpentes"
+particular frog: Amphibian = "Anura"
+particular salmon: Fish = "Salmo"
+particular oak: Tree = "Quercus"
+particular rose: Flower = "Rosa"
+
+# ==============================================================================
+# ADVANCED CLASSIFICATION ENGINE
+# ==============================================================================
+
+python {
+    from world_core import CategoryType, Actuality
+    
+    print("=" * 70)
+    print("WORLD BIOLOGICAL HIERARCHY CLASSIFIER")
+    print("Advanced Multi-Level Inferential Reasoning")
+    print("=" * 70)
+    print(f"\nKnowledge Base:")
+    print(f"  Biological concepts: {len(world.hierarchy.universals)}")
+    print(f"  Training examples: {len(world.particulars)}")
+    print(f"  Hierarchy depth: 4-5 levels")
+    print("\n" + "=" * 70)
+    
+    user_input = input("\nEnter biological entity: ").strip()
+    
+    if not user_input:
+        print("No input provided.")
+    else:
+        print("\n" + "=" * 70)
+        print(f"CLASSIFYING: {user_input}")
+        print("=" * 70)
+        
+        lower = user_input.lower()
+        
+        # ==================================================================
+        # STEP 1: LINGUISTIC PATTERN ANALYSIS
+        # ==================================================================
+        print("\n[1] LINGUISTIC PATTERN ANALYSIS")
+        print("-" * 70)
+        
+        patterns = {
+            # Enzyme patterns
+            'oxidase': 'ase' in lower and ('oxid' in lower or 'dehydrogen' in lower),
+            'hydrolase': 'ase' in lower and ('hydro' in lower or 'digest' in lower or 'protease' in lower or 'lipase' in lower or 'amylase' in lower),
+            'transferase': 'ase' in lower and ('transfer' in lower or 'kinase' in lower or 'polymerase' in lower),
+            'ligase': 'ligase' in lower or 'synthetase' in lower,
+            'lyase': 'lyase' in lower,
+            'isomerase': 'isomerase' in lower or 'mutase' in lower,
+            'generic_enzyme': lower.endswith('ase'),
+            
+            # Protein patterns
+            'globin': 'globin' in lower,
+            'structural': 'collagen' in lower or 'keratin' in lower or 'actin' in lower or 'tubulin' in lower,
+            'hormone': 'insulin' in lower or 'hormone' in lower or 'glucagon' in lower,
+            
+            # Nucleic acid patterns
+            'dna': 'dna' in lower,
+            'rna': 'rna' in lower,
+            'mrna': 'mrna' in lower or 'messenger' in lower,
+            'trna': 'trna' in lower or 'transfer rna' in lower,
+            'rrna': 'rrna' in lower or 'ribosomal' in lower,
+            
+            # Carbohydrate patterns
+            'ose_sugar': lower.endswith('ose'),
+            'atp_energy': 'atp' in lower or 'gtp' in lower or 'adp' in lower,
+            'starch': 'starch' in lower or 'glycogen' in lower or 'cellulose' in lower,
+            
+            # Lipid patterns
+            'steroid': 'steroid' in lower or 'sterol' in lower or 'cholesterol' in lower or 'testosterone' in lower or 'estrogen' in lower,
+            'fatty_acid': 'acid' in lower and ('fatty' in lower or 'palmitic' in lower or 'oleic' in lower),
+            'phospholipid': 'phospholipid' in lower or 'lecithin' in lower,
+            
+            # Organism patterns
+            'bacteria': 'bacteria' in lower or 'coli' in lower or 'strep' in lower or 'staph' in lower,
+            'yeast': 'yeast' in lower,
+            'marsupial': 'koala' in lower or 'kangaroo' in lower or 'wallaby' in lower or 'wombat' in lower or 'opossum' in lower,
+            'primate': 'human' in lower or 'chimp' in lower or 'monkey' in lower or 'ape' in lower or 'gorilla' in lower,
+            'carnivore': 'dog' in lower or 'cat' in lower or 'lion' in lower or 'tiger' in lower or 'wolf' in lower or 'bear' in lower,
+            'herbivore': 'cow' in lower or 'horse' in lower or 'elephant' in lower or 'deer' in lower or 'sheep' in lower,
+            'rodent': 'mouse' in lower or 'rat' in lower or 'squirrel' in lower or 'hamster' in lower,
+            'cetacean': 'whale' in lower or 'dolphin' in lower or 'porpoise' in lower,
+            'bird': 'bird' in lower or 'eagle' in lower or 'parrot' in lower or 'chicken' in lower or 'duck' in lower,
+            'reptile': 'snake' in lower or 'lizard' in lower or 'turtle' in lower or 'crocodile' in lower,
+            'amphibian': 'frog' in lower or 'toad' in lower or 'salamander' in lower,
+            'fish': 'fish' in lower or 'salmon' in lower or 'tuna' in lower or 'shark' in lower,
+            'plant': 'plant' in lower or 'tree' in lower or 'flower' in lower or 'grass' in lower or 'oak' in lower or 'rose' in lower
+        }
+        
+        detected_patterns = [k for k, v in patterns.items() if v]
+        print(f"Detected patterns: {', '.join(detected_patterns) if detected_patterns else 'none'}")
+        
+        # ==================================================================
+        # STEP 2: KNOWLEDGE BASE SIMILARITY MATCHING
+        # ==================================================================
+        print("\n[2] KNOWLEDGE BASE SIMILARITY")
+        print("-" * 70)
+        
+        similarities = []
+        for name, particular in world.particulars.items():
+            name_lower = name.lower()
+            score = 0
+            
+            # Exact match
+            if lower == name_lower:
+                score += 100
+            
+            # Substring match
+            if lower in name_lower:
+                score += 60
+            if name_lower in lower:
+                score += 40
+            
+            # Word overlap
+            input_words = set(lower.replace('_', ' ').split())
+            name_words = set(name_lower.replace('_', ' ').split())
+            shared_words = input_words.intersection(name_words)
+            score += len(shared_words) * 25
+            
+            # Suffix similarity
+            if len(lower) > 3 and len(name_lower) > 3:
+                if lower[-3:] == name_lower[-3:]:
+                    score += 30
+                if lower[-4:] == name_lower[-4:]:
+                    score += 20
+            
+            if score > 0:
+                similarities.append((name, particular, score))
+        
+        similarities.sort(key=lambda x: x[2], reverse=True)
+        
+        print("Top 3 similar entities:")
+        for i, (name, p, score) in enumerate(similarities[:3], 1):
+            print(f"  {i}. {name} ({p.universal.name}) - similarity: {score}")
+        
+        # ==================================================================
+        # STEP 3: MULTI-RULE CLASSIFICATION
+        # ==================================================================
+        print("\n[3] MULTI-RULE INFERENCE ENGINE")
+        print("-" * 70)
+        
+        # Initialize confidence scores for all types
+        confidence = {}
+        for universal_name in world.hierarchy.universals.keys():
+            confidence[universal_name] = 0
+        
+        rules_applied = []
+        
+        # Rule 1: Specific enzyme patterns
+        if patterns['oxidase']:
+            confidence['Oxidoreductase'] += 70
+            rules_applied.append("Oxidase pattern → Oxidoreductase (+70)")
+        
+        if patterns['hydrolase']:
+            confidence['Hydrolase'] += 70
+            rules_applied.append("Hydrolase pattern → Hydrolase (+70)")
+        
+        if patterns['transferase']:
+            confidence['Transferase'] += 70
+            rules_applied.append("Transferase pattern → Transferase (+70)")
+        
+        if patterns['ligase']:
+            confidence['Ligase'] += 70
+            rules_applied.append("Ligase pattern → Ligase (+70)")
+        
+        # Rule 2: Generic enzyme
+        if patterns['generic_enzyme'] and not any([patterns['oxidase'], patterns['hydrolase'], patterns['transferase'], patterns['ligase']]):
+            confidence['Enzyme'] += 60
+            rules_applied.append("Generic -ase suffix → Enzyme (+60)")
+        
+        # Rule 3: Protein sub-types
+        if patterns['globin']:
+            confidence['TransportProtein'] += 65
+            rules_applied.append("Globin pattern → TransportProtein (+65)")
+        
+        if patterns['structural']:
+            confidence['StructuralProtein'] += 65
+            rules_applied.append("Structural pattern → StructuralProtein (+65)")
+        
+        if patterns['hormone']:
+            confidence['RegulatoryProtein'] += 65
+            rules_applied.append("Hormone pattern → RegulatoryProtein (+65)")
+        
+        # Rule 4: Nucleic acids
+        if patterns['mrna']:
+            confidence['mRNA'] += 80
+            rules_applied.append("mRNA pattern → mRNA (+80)")
+        elif patterns['trna']:
+            confidence['tRNA'] += 80
+            rules_applied.append("tRNA pattern → tRNA (+80)")
+        elif patterns['rrna']:
+            confidence['rRNA'] += 80
+            rules_applied.append("rRNA pattern → rRNA (+80)")
+        elif patterns['rna']:
+            confidence['RNA'] += 70
+            rules_applied.append("RNA pattern → RNA (+70)")
+        
+        if patterns['dna']:
+            confidence['DNA'] += 70
+            rules_applied.append("DNA pattern → DNA (+70)")
+        
+        # Rule 5: Carbohydrates
+        if patterns['ose_sugar']:
+            if 'di' in lower or 'sucrose' in lower or 'lactose' in lower:
+                confidence['Disaccharide'] += 75
+                rules_applied.append("Disaccharide pattern → Disaccharide (+75)")
+            elif 'poly' in lower or 'starch' in lower or 'glycogen' in lower:
+                confidence['Polysaccharide'] += 75
+                rules_applied.append("Polysaccharide pattern → Polysaccharide (+75)")
+            else:
+                confidence['Monosaccharide'] += 70
+                rules_applied.append("Monosaccharide pattern → Monosaccharide (+70)")
+        
+        if patterns['atp_energy']:
+            confidence['Monosaccharide'] += 65
+            rules_applied.append("Energy molecule → Monosaccharide (+65)")
+        
+        # Rule 6: Lipids
+        if patterns['steroid']:
+            confidence['Steroid'] += 75
+            rules_applied.append("Steroid pattern → Steroid (+75)")
+        
+        if patterns['fatty_acid']:
+            confidence['Fatty_Acid'] += 75
+            rules_applied.append("Fatty acid pattern → Fatty_Acid (+75)")
+        
+        if patterns['phospholipid']:
+            confidence['Phospholipid'] += 75
+            rules_applied.append("Phospholipid pattern → Phospholipid (+75)")
+        
+        # Rule 7: Organisms - CHECK BEFORE DEFAULTING TO PROTEIN!
+        if patterns['marsupial']:
+            confidence['Marsupial'] += 80
+            rules_applied.append("Marsupial pattern → Marsupial (+80)")
+        
+        if patterns['primate']:
+            confidence['Primate'] += 80
+            rules_applied.append("Primate pattern → Primate (+80)")
+        
+        if patterns['carnivore']:
+            confidence['Carnivore'] += 80
+            rules_applied.append("Carnivore pattern → Carnivore (+80)")
+        
+        if patterns['herbivore']:
+            confidence['Herbivore'] += 80
+            rules_applied.append("Herbivore pattern → Herbivore (+80)")
+        
+        if patterns['rodent']:
+            confidence['Rodent'] += 80
+            rules_applied.append("Rodent pattern → Rodent (+80)")
+        
+        if patterns['cetacean']:
+            confidence['Cetacean'] += 80
+            rules_applied.append("Cetacean pattern → Cetacean (+80)")
+        
+        if patterns['bird']:
+            confidence['Bird'] += 80
+            rules_applied.append("Bird pattern → Bird (+80)")
+        
+        if patterns['reptile']:
+            confidence['Reptile'] += 80
+            rules_applied.append("Reptile pattern → Reptile (+80)")
+        
+        if patterns['amphibian']:
+            confidence['Amphibian'] += 80
+            rules_applied.append("Amphibian pattern → Amphibian (+80)")
+        
+        if patterns['fish']:
+            confidence['Fish'] += 80
+            rules_applied.append("Fish pattern → Fish (+80)")
+        
+        if patterns['bacteria']:
+            confidence['Bacterium'] += 80
+            rules_applied.append("Bacteria pattern → Bacterium (+80)")
+        
+        if patterns['yeast']:
+            confidence['Yeast'] += 80
+            rules_applied.append("Yeast pattern → Yeast (+80)")
+        
+        if patterns['plant']:
+            confidence['Plant'] += 75
+            rules_applied.append("Plant pattern → Plant (+75)")
+        
+        # Rule 8: Similarity to known entities
+        if similarities and similarities[0][2] > 40:
+            best_match = similarities[0]
+            match_type = best_match[1].universal.name
+            confidence[match_type] += similarities[0][2] // 2
+            rules_applied.append(f"Similar to {best_match[0]} → {match_type} (+{similarities[0][2] // 2})")
+        
+        # Rule 9: Default to protein ONLY if no organism patterns detected
+        organism_patterns = ['marsupial', 'primate', 'carnivore', 'herbivore', 'rodent', 'cetacean', 'bird', 'reptile', 'amphibian', 'fish', 'bacteria', 'yeast', 'plant']
+        has_organism_pattern = any(patterns[p] for p in organism_patterns if p in patterns)
+        
+        if max(confidence.values()) < 30 and not has_organism_pattern:
+            confidence['Protein'] += 25
+            rules_applied.append("No strong patterns, not organism → Protein (+25)")
+        
+        print("Rules applied:")
+        for rule in rules_applied:
+            print(f"  • {rule}")
+        
+        # Get best classification
+        bio_type = max(confidence.items(), key=lambda x: x[1])[0]
+        final_confidence = confidence[bio_type]
+        
+        print(f"\nBest classification: {bio_type} (confidence: {final_confidence})")
+        
+        # ==================================================================
+        # STEP 4: CREATE AND CLASSIFY
+        # ==================================================================
+        print("\n[4] RESULTS")
+        print("=" * 70)
+        
+        universal = world.hierarchy.get_universal(bio_type)
+        if not universal:
+            print(f"Error: Universal {bio_type} not found")
+        else:
+            p = world.create_particular(f"classified_{user_input}", bio_type, user_input)
+            
+            # Set all 10 categories
+            p.set_category(CategoryType.SUBSTANCE, bio_type, Actuality.ACTUAL)
+            p.set_category(CategoryType.QUALITY, f"{bio_type} with specific properties", Actuality.ACTUAL)
+            
+            # Type-specific function
+            function_map = {
+                'Oxidoreductase': 'Catalyzing oxidation-reduction reactions',
+                'Hydrolase': 'Catalyzing hydrolysis reactions',
+                'Transferase': 'Transferring functional groups',
+                'Ligase': 'Joining molecules together',
+                'Enzyme': 'Catalyzing biochemical reactions',
+                'TransportProtein': 'Transporting molecules',
+                'StructuralProtein': 'Providing structural support',
+                'RegulatoryProtein': 'Regulating biological processes',
+                'Protein': 'Performing biological functions',
+                'DNA': 'Storing genetic information',
+                'RNA': 'Transmitting genetic information',
+                'mRNA': 'Carrying genetic instructions',
+                'tRNA': 'Delivering amino acids',
+                'rRNA': 'Building ribosomes',
+                'Monosaccharide': 'Providing quick energy',
+                'Disaccharide': 'Providing dietary sugar',
+                'Polysaccharide': 'Storing energy long-term',
+                'Steroid': 'Regulating as hormone or building membranes',
+                'Fatty_Acid': 'Storing energy or building membranes',
+                'Phospholipid': 'Forming cell membranes',
+                'Bacterium': 'Living and reproducing as bacteria',
+                'Yeast': 'Living and reproducing as yeast',
+                'Marsupial': 'Living as pouched mammal',
+                'Primate': 'Living as intelligent mammal',
+                'Carnivore': 'Hunting and eating meat',
+                'Herbivore': 'Eating plants',
+                'Rodent': 'Gnawing and foraging',
+                'Cetacean': 'Swimming and living in water',
+                'Bird': 'Flying and living as bird',
+                'Reptile': 'Living as scaled reptile',
+                'Amphibian': 'Living in water and land',
+                'Fish': 'Swimming in water',
+                'Plant': 'Photosynthesizing',
+                'Mammal': 'Living as warm-blooded mammal',
+                'Animal': 'Moving and eating',
+                'Organism': 'Living and reproducing'
+            }
+            
+            p.set_category(CategoryType.ACTION, function_map.get(bio_type, 'Biological function'), Actuality.ACTUAL)
+            
+            print(f"Entity: {user_input}")
+            print(f"Classification: {bio_type}")
+            print(f"Essence: {universal.essence}")
+            print(f"Confidence: {final_confidence}%")
+            
+            # Show full hierarchy
+            print("\nComplete Inheritance Chain:")
+            current = universal
+            level = 0
+            chain = []
+            while current:
+                chain.append((level, current))
+                current = current.parent_universal
+                level += 1
+            
+            for lvl, u in chain:
+                indent = "  " * lvl
+                print(f"  {indent}└─ {u.name}: {u.essence}")
+            
+            # Show all actual categories
+            print("\nCategorical Classification:")
+            for cat_type, cat in p.categories.items():
+                if cat.is_actual():
+                    print(f"  • {cat_type.name}: {cat.value}")
+            
+            # ==================================================================
+            # STEP 5: SYLLOGISTIC REASONING
+            # ==================================================================
+            print("\n[5] LOGICAL REASONING CHAIN")
+            print("=" * 70)
+            
+            # Build type-specific syllogisms
+            syllogisms_created = []
+            
+            if 'Enzyme' in bio_type or bio_type in ['Oxidoreductase', 'Hydrolase', 'Transferase', 'Ligase']:
+                s1 = world.create_syllogism(
+                    "All enzymes are proteins",
+                    f"{user_input} is an enzyme",
+                    f"{user_input} is a protein"
+                )
+                syllogisms_created.append(s1)
+                
+                s2 = world.create_syllogism(
+                    "All enzymes catalyze reactions",
+                    f"{user_input} is an enzyme",
+                    f"{user_input} catalyzes reactions"
+                )
+                syllogisms_created.append(s2)
+            
+            if 'Protein' in bio_type or bio_type in ['Enzyme', 'TransportProtein', 'StructuralProtein', 'RegulatoryProtein', 'Oxidoreductase', 'Hydrolase', 'Transferase']:
+                s3 = world.create_syllogism(
+                    "All proteins are made of amino acids",
+                    f"{user_input} is a protein",
+                    f"{user_input} is made of amino acids"
+                )
+                syllogisms_created.append(s3)
+            
+            if bio_type in ['DNA', 'RNA', 'mRNA', 'tRNA', 'rRNA']:
+                s4 = world.create_syllogism(
+                    "All nucleic acids store or transmit genetic information",
+                    f"{user_input} is a nucleic acid",
+                    f"{user_input} stores or transmits genetic information"
+                )
+                syllogisms_created.append(s4)
+            
+            # Organism-specific reasoning
+            if bio_type in ['Marsupial', 'Primate', 'Carnivore', 'Herbivore', 'Rodent', 'Cetacean']:
+                s5 = world.create_syllogism(
+                    "All mammals are warm-blooded vertebrates",
+                    f"{user_input} is a mammal",
+                    f"{user_input} is a warm-blooded vertebrate"
+                )
+                syllogisms_created.append(s5)
+                
+                s6 = world.create_syllogism(
+                    "All mammals produce milk",
+                    f"{user_input} is a mammal",
+                    f"{user_input} produces milk"
+                )
+                syllogisms_created.append(s6)
+            
+            if bio_type in ['Bird', 'Reptile', 'Amphibian', 'Fish', 'Mammal', 'Marsupial', 'Primate', 'Carnivore', 'Herbivore', 'Rodent', 'Cetacean']:
+                s7 = world.create_syllogism(
+                    "All animals are multicellular organisms",
+                    f"{user_input} is an animal",
+                    f"{user_input} is a multicellular organism"
+                )
+                syllogisms_created.append(s7)
+            
+            # Universal organism syllogism
+            if bio_type in ['Bacterium', 'Yeast', 'Marsupial', 'Primate', 'Carnivore', 'Herbivore', 'Rodent', 'Cetacean', 'Bird', 'Reptile', 'Amphibian', 'Fish', 'Plant']:
+                s8 = world.create_syllogism(
+                    "All organisms are alive",
+                    f"{user_input} is an organism",
+                    f"{user_input} is alive"
+                )
+                syllogisms_created.append(s8)
+            
+            # Universal biomolecule syllogism (only for molecules, not organisms)
+            molecular_types = ['Protein', 'Enzyme', 'DNA', 'RNA', 'Carbohydrate', 'Lipid', 'Hydrolase', 'Oxidoreductase', 'Transferase', 'Ligase', 'mRNA', 'tRNA', 'rRNA', 'Monosaccharide', 'Disaccharide', 'Polysaccharide', 'Steroid', 'Fatty_Acid', 'Phospholipid']
+            if bio_type in molecular_types:
+                s9 = world.create_syllogism(
+                    "All biomolecules serve biological functions",
+                    f"{user_input} is a biomolecule",
+                    f"{user_input} serves a biological function"
+                )
+                syllogisms_created.append(s9)
+            
+            for i, syl in enumerate(syllogisms_created, 1):
+                print(f"\nSyllogism {i}:")
+                print(f"  Major: {syl.major_premise}")
+                print(f"  Minor: {syl.minor_premise}")
+                print(f"  ∴ {syl.conclusion}")
+            
+            print("\n" + "=" * 70)
+            print("CLASSIFICATION COMPLETE")
+            print("=" * 70)
+            print(f"Total knowledge: {len(world.particulars)} particulars, {len(world.syllogisms)} syllogisms")
+            print("Reasoning method: Multi-level pattern matching + similarity + logic")
+            print("=" * 70)
+}

@@ -1,0 +1,84 @@
+# Example 5: Advanced Application - Data Classification System
+# Demonstrates WORLD's practical applicability while maintaining metaphysical grounding
+
+# Define universal types for data classification
+universal DataPoint {
+    essence: "information unit",
+    measurable: "true"
+}
+
+universal Category {
+    essence: "classification",
+    hierarchical: "true"
+}
+
+# Create a dataset as particulars
+particular data1 = 42 as DataPoint
+category data1.substance is "integer"
+category data1.quality is "numerical"
+category data1.quantity is 42
+
+particular data2 = "hello world" as DataPoint
+category data2.substance is "string"
+category data2.quality is "textual"
+category data2.quantity is len("hello world")
+
+particular data3 = 3.14159 as DataPoint
+category data3.substance is "float"
+category data3.quality is "numerical"
+category data3.quantity is 3.14159
+
+# Classify through syllogistic reasoning
+argument {
+    premise: "All numerical data can be computed mathematically",
+    premise: "data1 is numerical data",
+    conclude: "Therefore, data1 can be computed mathematically"
+}
+
+# Demonstrate computation
+result = data1 + 10
+print("Computation result:", result)
+
+# Create a classification system using relations
+particular classifier = "ML Classifier" as System
+category classifier.substance is "algorithm"
+category classifier.action is "classify"
+category classifier.relation is "maps particulars to universals"
+
+# Actualize the classifier through causes
+actualize classifier.substance via formal with "neural network"
+actualize classifier.action via final with "accurate classification"
+actualize classifier.quality via efficient with "training data"
+
+# Demonstrate conditional logic
+if data1 > 40 then
+    print("Data point exceeds threshold")
+else
+    print("Data point below threshold")
+
+# Demonstrate iteration concept
+particular counter = 0
+while counter < 5 then
+    counter = counter + 1
+
+print("Counter final value:", counter)
+
+# Complex example: Self-supervised learning
+particular unlabeled_data = "raw sensor input" as Data
+category unlabeled_data.substance is "unstructured"
+category unlabeled_data.quality is "potential"
+
+# Auto-supervision: the system labels itself through inductive reasoning
+argument {
+    premise: "All patterns in data reveal underlying structure",
+    premise: "This data contains patterns",
+    conclude: "Therefore, this data reveals underlying structure"
+}
+
+# Actualize the potential through self-supervision
+actualize unlabeled_data.quality via formal with "structured"
+actualize unlabeled_data.action via efficient with "self-supervised learning"
+
+print("\nData classification complete")
+print("System demonstrates WORLD's cross-domain applicability")
+print("Connecting changing attributes to unchanging principles")

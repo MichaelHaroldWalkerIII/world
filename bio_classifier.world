@@ -1,0 +1,163 @@
+# Automatic Biological Classifier
+# Uses pattern matching and knowledge base reasoning
+
+# Build knowledge base
+universal Molecule: "Chemical structure"
+universal Biomolecule: "Biological molecule" parent Molecule
+universal Protein: "Amino acid polymer" parent Biomolecule
+universal Enzyme: "Catalytic protein" parent Protein
+universal DNA: "Genetic material" parent Biomolecule
+universal RNA: "RNA molecule" parent Biomolecule
+universal Carbohydrate: "Sugar molecule" parent Biomolecule
+universal Lipid: "Fat molecule" parent Biomolecule
+universal Cell: "Living cell" parent Molecule
+
+# Training examples
+particular hemoglobin: Protein = "oxygen carrier"
+particular insulin: Protein = "hormone"
+particular dna_polymerase: Enzyme = "DNA synthesis"
+particular glucose: Carbohydrate = "sugar"
+particular atp: Carbohydrate = "energy"
+particular cholesterol: Lipid = "steroid"
+
+python {
+    from world_core import CategoryType, Actuality
+    
+    print("======================================================================")
+    print("WORLD Biological Auto-Classifier")
+    print("======================================================================")
+    print(f"Knowledge base: {len(world.particulars)} training examples")
+    print("======================================================================")
+    
+    user_input = input("\nEnter biological entity: ").strip()
+    
+    if not user_input:
+        print("No input provided")
+    else:
+        print(f"\nAnalyzing: {user_input}")
+        print("----------------------------------------------------------------------")
+        
+        lower = user_input.lower()
+        
+        # Classification logic
+        bio_type = None
+        reason = ""
+        
+        # Check patterns
+        if lower.endswith('ase'):
+            bio_type = 'Enzyme'
+            reason = "ends with 'ase' (enzyme suffix)"
+        elif 'dna' in lower:
+            bio_type = 'DNA'
+            reason = "contains 'dna'"
+        elif 'rna' in lower:
+            bio_type = 'RNA'
+            reason = "contains 'rna'"
+        elif 'atp' in lower or 'glucose' in lower or 'sugar' in lower:
+            bio_type = 'Carbohydrate'
+            reason = "energy/sugar molecule"
+        elif 'lipid' in lower or 'cholesterol' in lower or 'fat' in lower:
+            bio_type = 'Lipid'
+            reason = "lipid/fat keyword"
+        elif 'cell' in lower or 'bacteria' in lower:
+            bio_type = 'Cell'
+            reason = "cellular organism"
+        else:
+            # Check similarity to training data
+            best_match = None
+            best_score = 0
+            
+            for name, p in world.particulars.items():
+                score = 0
+                name_lower = name.lower()
+                
+                if lower == name_lower:
+                    score = 100
+                elif lower in name_lower or name_lower in lower:
+                    score = 50
+                
+                words_input = set(lower.split())
+                words_name = set(name_lower.replace('_', ' ').split())
+                shared = len(words_input.intersection(words_name))
+                if shared > 0:
+                    score = score + 20
+                
+                if score > best_score:
+                    best_score = score
+                    best_match = (name, p)
+            
+            if best_match and best_score > 30:
+                bio_type = best_match[1].universal.name
+                reason = f"similar to {best_match[0]} (score: {best_score})"
+            else:
+                bio_type = 'Protein'
+                reason = "default classification"
+        
+        print(f"Classification: {bio_type}")
+        print(f"Reason: {reason}")
+        
+        # Create particular
+        p = world.create_particular(f"input_{user_input}", bio_type, user_input)
+        p.set_category(CategoryType.SUBSTANCE, bio_type, Actuality.ACTUAL)
+        
+        # Show hierarchy
+        print("\nInheritance chain:")
+        u = p.universal
+        level = 0
+        while u:
+            if level == 0:
+                spaces = ""
+            elif level == 1:
+                spaces = "  "
+            elif level == 2:
+                spaces = "    "
+            elif level == 3:
+                spaces = "      "
+            else:
+                spaces = "        "
+            print(f"  {spaces}{u.name}: {u.essence}")
+            u = u.parent_universal
+            level = level + 1
+        
+        # Build syllogism
+        print("\nReasoning:")
+        if bio_type == 'Enzyme':
+            major = "All enzymes catalyze reactions"
+            minor = f"{user_input} is an enzyme"
+            conclusion = f"{user_input} catalyzes reactions"
+        elif bio_type == 'Protein':
+            major = "All proteins are made of amino acids"
+            minor = f"{user_input} is a protein"
+            conclusion = f"{user_input} is made of amino acids"
+        elif bio_type == 'DNA':
+            major = "All DNA stores genetic information"
+            minor = f"{user_input} is DNA"
+            conclusion = f"{user_input} stores genetic information"
+        elif bio_type == 'RNA':
+            major = "All RNA transmits genetic information"
+            minor = f"{user_input} is RNA"
+            conclusion = f"{user_input} transmits genetic information"
+        elif bio_type == 'Carbohydrate':
+            major = "All carbohydrates provide energy"
+            minor = f"{user_input} is a carbohydrate"
+            conclusion = f"{user_input} provides energy"
+        elif bio_type == 'Lipid':
+            major = "All lipids are hydrophobic"
+            minor = f"{user_input} is a lipid"
+            conclusion = f"{user_input} is hydrophobic"
+        else:
+            major = "All cells are alive"
+            minor = f"{user_input} is a cell"
+            conclusion = f"{user_input} is alive"
+        
+        world.create_syllogism(major, minor, conclusion)
+        print(f"  Major: {major}")
+        print(f"  Minor: {minor}")
+        print(f"  Therefore: {conclusion}")
+        
+        print("\n======================================================================")
+        print("Classification complete!")
+        print(f"Total entities: {len(world.particulars)}")
+        print(f"Total syllogisms: {len(world.syllogisms)}")
+        print("======================================================================")
+}

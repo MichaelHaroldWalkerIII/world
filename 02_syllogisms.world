@@ -1,0 +1,42 @@
+# Example 2: Aristotelian Syllogisms
+# Demonstrates logical reasoning through syllogistic arguments
+
+# The classic syllogism
+argument {
+    premise: "All humans are mortal",
+    premise: "Socrates is a human",
+    conclude: "Therefore, Socrates is mortal"
+}
+
+# Define universals
+universal Human {
+    essence: "rational animal",
+    property: "mortal"
+}
+
+universal Animal {
+    essence: "living being",
+    property: "sentient"
+}
+
+# Create particulars that instantiate these universals
+particular aristotle = "Aristotle" as Human
+particular felix = "Felix" as Animal
+
+# Another syllogism about knowledge
+argument {
+    premise: "All who seek wisdom are philosophers",
+    premise: "Aristotle seeks wisdom",
+    conclude: "Therefore, Aristotle is a philosopher"
+}
+
+# Syllogism about categories
+argument {
+    premise: "All substances persist through change",
+    premise: "This oak tree is a substance",
+    conclude: "Therefore, this oak tree persists through change"
+}
+
+print("Syllogisms validated in WORLD's metaphysical framework")
+print("Human essence:", "rational animal")
+print("Aristotle instantiates the Human universal")

@@ -1,0 +1,154 @@
+# WORLD Domain Mastery Template
+# Build a complete knowledge system for any subject domain
+
+# ==============================================================================
+# DOMAIN: MOLECULAR BIOLOGY
+# ==============================================================================
+
+# Define the universal hierarchy (ontology)
+universal Molecule: "Chemical structure with specific properties"
+universal Biomolecule: "Molecule in living systems" parent Molecule
+universal Protein: "Amino acid polymer" parent Biomolecule
+universal Enzyme: "Catalytic protein" parent Protein
+universal DNA: "Genetic information molecule" parent Biomolecule
+universal RNA: "Transcribed genetic information" parent Biomolecule
+
+universal Organism: "Living system"
+universal Cell: "Basic unit of life" parent Organism
+universal Bacterium: "Single-celled prokaryote" parent Cell
+universal Eukaryote: "Cell with nucleus" parent Cell
+
+# Create particular instances
+particular hemoglobin: Protein = "Oxygen transport protein"
+particular dna_polymerase: Enzyme = "DNA replication enzyme"
+particular insulin: Protein = "Blood sugar regulation hormone"
+particular ecoli: Bacterium = "E. coli bacteria"
+
+# Set domain-specific categories
+category hemoglobin.substance = "Protein complex"
+category hemoglobin.quantity = "574 amino acids"
+category hemoglobin.quality = "Binds oxygen"
+category hemoglobin.relation = "Part of red blood cells"
+category hemoglobin.action = "Transporting oxygen"
+category hemoglobin.location = "Bloodstream"
+
+category dna_polymerase.substance = "Enzyme"
+category dna_polymerase.quality = "Highly accurate"
+category dna_polymerase.action = "Synthesizing DNA"
+category dna_polymerase.relation = "Binds to DNA template"
+
+category insulin.substance = "Peptide hormone"
+category insulin.quantity = "51 amino acids"
+category insulin.quality = "Regulates glucose"
+category insulin.action = "Enabling glucose uptake"
+category insulin.relation = "Produced by pancreas"
+
+# Build domain knowledge through syllogisms
+syllogism: "All enzymes catalyze reactions", "DNA polymerase is an enzyme" -> "DNA polymerase catalyzes reactions"
+syllogism: "All proteins are made of amino acids", "Hemoglobin is a protein" -> "Hemoglobin is made of amino acids"
+syllogism: "All biomolecules have biological function", "Insulin is a biomolecule" -> "Insulin has biological function"
+syllogism: "All cells contain DNA", "E. coli is a cell" -> "E. coli contains DNA"
+
+# Use Python for complex domain reasoning
+python {
+    from world_core import CategoryType
+    
+    print("======================================================================")
+    print("MOLECULAR BIOLOGY KNOWLEDGE BASE")
+    print("======================================================================")
+    
+    # Query the knowledge base
+    print("\n1. PROTEIN ANALYSIS:")
+    proteins = ['hemoglobin', 'dna_polymerase', 'insulin']
+    
+    for name in proteins:
+        p = world.get_particular(name)
+        if p:
+            print(f"\n  {name.upper()}:")
+            print(f"    Type: {p.universal.name}")
+            print(f"    Essence: {p.universal.essence}")
+            
+            action = p.get_category(CategoryType.ACTION)
+            if action.is_actual():
+                print(f"    Function: {action.value}")
+            
+            quality = p.get_category(CategoryType.QUALITY)
+            if quality.is_actual():
+                print(f"    Property: {quality.value}")
+    
+    # Inference: Derive new knowledge
+    print("\n2. INFERENTIAL REASONING:")
+    print("   Based on the knowledge base, we can infer:")
+    
+    # Check universal hierarchy
+    hemoglobin_u = world.hierarchy.get_universal('Protein')
+    if hemoglobin_u and hemoglobin_u.parent_universal:
+        print(f"   • Proteins are {hemoglobin_u.parent_universal.name}")
+        if hemoglobin_u.parent_universal.parent_universal:
+            print(f"   • Therefore, proteins are also {hemoglobin_u.parent_universal.parent_universal.name}")
+    
+    # Create new inferences
+    print("\n3. NEW INFERENCES:")
+    
+    # If all proteins are biomolecules, and hemoglobin is a protein...
+    hemo = world.get_particular('hemoglobin')
+    if hemo:
+        current = hemo.universal
+        hierarchy_chain = []
+        while current:
+            hierarchy_chain.append(current.name)
+            current = current.parent_universal
+        
+        print(f"   Hemoglobin inheritance chain:")
+        for i, level in enumerate(hierarchy_chain):
+            if i == 0:
+                indent = ""
+            elif i == 1:
+                indent = "  "
+            elif i == 2:
+                indent = "    "
+            else:
+                indent = "      "
+            print(f"   {indent}└─ {level}")
+        
+        print(f"\n   Therefore: Hemoglobin inherits properties from all parent types")
+    
+    print("\n4. DOMAIN RULES:")
+    print("   • All enzymes speed up reactions (catalysis)")
+    print("   • All proteins fold into 3D structures")
+    print("   • All biomolecules contain carbon")
+    print("   • All cells have membranes")
+    
+    print("\n5. PREDICTIVE REASONING:")
+    print("   Given: A new protein X is discovered")
+    print("   We can predict:")
+    print("   • It's made of amino acids (all proteins are)")
+    print("   • It has a specific 3D shape (protein folding)")
+    print("   • It serves a biological function (biomolecule property)")
+    print("   • It can be classified in the hierarchy")
+    
+    print("\n======================================================================")
+    print("KNOWLEDGE BASE COMPLETE")
+    print(f"Universals defined: {len(world.hierarchy.universals)}")
+    print(f"Particulars instantiated: {len(world.particulars)}")
+    print(f"Syllogisms established: {len(world.syllogisms)}")
+    print("======================================================================")
+}
+
+# ==============================================================================
+# This demonstrates WORLD's power for domain mastery:
+# 
+# 1. ONTOLOGY: Define all concepts as universals in a hierarchy
+# 2. INSTANCES: Create particulars for actual entities
+# 3. PROPERTIES: Use the 10 categories to describe everything
+# 4. RULES: Express domain knowledge as syllogisms
+# 5. INFERENCE: Derive new knowledge through reasoning
+# 6. COMPUTATION: Use Python for complex analysis
+#
+# You can do this for ANY domain:
+# - Medicine: Diseases, treatments, organs, symptoms
+# - Law: Cases, statutes, precedents, arguments
+# - Business: Products, customers, markets, strategies
+# - Physics: Particles, forces, fields, interactions
+# - Theology: Doctrines, virtues, sacraments, mysteries
+# ==============================================================================

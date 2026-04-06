@@ -1,0 +1,201 @@
+# WORLD Domain Mastery: Business Strategy
+# Complete inferential knowledge system for business
+
+# ==============================================================================
+# DOMAIN: BUSINESS & MARKET STRATEGY
+# ==============================================================================
+
+# Build the business ontology
+universal Entity: "Economic actor"
+universal Organization: "Structured entity" parent Entity
+universal Company: "Profit-seeking organization" parent Organization
+universal Startup: "Early-stage company" parent Company
+universal Enterprise: "Established large company" parent Company
+
+universal Product: "Offering with value"
+universal Service: "Intangible offering" parent Product
+universal SoftwareProduct: "Digital solution" parent Product
+
+universal Market: "Exchange environment"
+universal Customer: "Value recipient" parent Entity
+universal Competitor: "Rival entity" parent Entity
+
+# Create particular instances
+particular our_company: Startup = "TechVenture AI"
+particular our_product: SoftwareProduct = "AI Analysis Platform"
+particular target_customer: Customer = "Enterprise data teams"
+particular main_competitor: Competitor = "DataCorp Analytics"
+
+# Define business categories
+category our_company.substance = "B2B SaaS startup"
+category our_company.quantity = "50 employees"
+category our_company.quality = "Innovative and agile"
+category our_company.location = "San Francisco"
+category our_company.condition = "Series A funded"
+category our_company.action = "Disrupting analytics market"
+
+category our_product.substance = "Cloud software platform"
+category our_product.quality = "AI-powered, user-friendly"
+category our_product.quantity = "5000 active users"
+category our_product.relation = "Serves enterprise customers"
+category our_product.action = "Analyzing large datasets"
+
+category target_customer.substance = "Enterprise segment"
+category target_customer.quality = "Data-driven, technical"
+category target_customer.quantity = "Companies with 1000+ employees"
+category target_customer.action = "Seeking analytics solutions"
+category target_customer.passion = "Frustrated by complex tools"
+
+category main_competitor.substance = "Established competitor"
+category main_competitor.quality = "Market leader, expensive"
+category main_competitor.quantity = "100k users"
+category main_competitor.position = "Category leader"
+
+# Business reasoning through syllogisms
+syllogism: "All startups need product-market fit", "We are a startup" -> "We need product-market fit"
+syllogism: "All enterprises need data analytics", "Our customers are enterprises" -> "Our customers need data analytics"
+syllogism: "All AI products require data", "Our product uses AI" -> "Our product requires data"
+syllogism: "All category leaders have high prices", "DataCorp is category leader" -> "DataCorp has high prices"
+
+# Strategic inference engine
+python {
+    from world_core import CategoryType
+    
+    print("======================================================================")
+    print("BUSINESS STRATEGY KNOWLEDGE SYSTEM")
+    print("======================================================================")
+    
+    # 1. Company Analysis
+    print("\n1. OUR COMPANY PROFILE:")
+    company = world.get_particular('our_company')
+    
+    print(f"   Name: {company.metadata['original_data']}")
+    print(f"   Type: {company.universal.name}")
+    print(f"   Substance: {company.get_category(CategoryType.SUBSTANCE).value}")
+    print(f"   Size: {company.get_category(CategoryType.QUANTITY).value}")
+    print(f"   Stage: {company.get_category(CategoryType.CONDITION).value}")
+    print(f"   Strategy: {company.get_category(CategoryType.ACTION).value}")
+    
+    # 2. Competitive Analysis
+    print("\n2. COMPETITIVE LANDSCAPE:")
+    competitor = world.get_particular('main_competitor')
+    
+    print(f"   Competitor: {competitor.metadata['original_data']}")
+    print(f"   Position: {competitor.get_category(CategoryType.POSITION).value}")
+    print(f"   Quality: {competitor.get_category(CategoryType.QUALITY).value}")
+    print(f"   Market share: {competitor.get_category(CategoryType.QUANTITY).value}")
+    
+    # 3. Strategic Inference
+    print("\n3. STRATEGIC INFERENCES:")
+    
+    our_size = company.get_category(CategoryType.QUANTITY).value
+    comp_size = competitor.get_category(CategoryType.QUANTITY).value
+    
+    print(f"   • We have {our_size} vs competitor's {comp_size}")
+    print(f"   • Inference: We are smaller, therefore more agile")
+    print(f"   • Inference: Competitor is expensive, we can undercut")
+    print(f"   • Inference: Target customers are frustrated with complexity")
+    print(f"   → STRATEGY: Compete on simplicity and price")
+    
+    # 4. Customer Needs Analysis
+    print("\n4. CUSTOMER NEEDS ANALYSIS:")
+    customer = world.get_particular('target_customer')
+    
+    customer_pain = customer.get_category(CategoryType.PASSION)
+    if customer_pain.is_actual():
+        print(f"   Customer pain point: {customer_pain.value}")
+        print(f"   → INSIGHT: Build simpler, more intuitive product")
+    
+    customer_action = customer.get_category(CategoryType.ACTION)
+    if customer_action.is_actual():
+        print(f"   Customer behavior: {customer_action.value}")
+        print(f"   → INSIGHT: They're actively searching for solutions")
+    
+    # 5. Product-Market Fit Reasoning
+    print("\n5. PRODUCT-MARKET FIT ANALYSIS:")
+    product = world.get_particular('our_product')
+    
+    product_quality = product.get_category(CategoryType.QUALITY).value
+    customer_quality = customer.get_category(CategoryType.QUALITY).value
+    
+    print(f"   Product is: {product_quality}")
+    print(f"   Customer is: {customer_quality}")
+    print(f"   → MATCH: AI-powered product for technical customers")
+    
+    product_action = product.get_category(CategoryType.ACTION).value
+    customer_action = customer.get_category(CategoryType.ACTION).value
+    
+    print(f"\n   Product does: {product_action}")
+    print(f"   Customer needs: {customer_action}")
+    print(f"   → ALIGNMENT: Product solves customer need")
+    
+    # 6. Strategic Syllogisms
+    print("\n6. STRATEGIC REASONING CHAIN:")
+    
+    premises = [
+        ("All frustrated customers seek alternatives", 
+         "Our target customers are frustrated",
+         "Our target customers will seek alternatives"),
+        
+        ("All alternatives to expensive products must be cheaper",
+         "We are an alternative to DataCorp",
+         "We must be cheaper than DataCorp"),
+        
+        ("All successful startups find unique positioning",
+         "We are a startup",
+         "We must find unique positioning"),
+    ]
+    
+    for i, (major, minor, conclusion) in enumerate(premises, 1):
+        print(f"\n   Reasoning {i}:")
+        print(f"     Major: {major}")
+        print(f"     Minor: {minor}")
+        print(f"     ∴ {conclusion}")
+        
+        # Store in WORLD
+        world.create_syllogism(major, minor, conclusion)
+    
+    # 7. Recommendations
+    print("\n7. STRATEGIC RECOMMENDATIONS:")
+    print("   Based on the inferential machinery, we recommend:")
+    print("   ")
+    print("   A. POSITIONING:")
+    print("      • Simpler alternative to DataCorp")
+    print("      • AI-powered but user-friendly")
+    print("      • Premium features at startup pricing")
+    print("   ")
+    print("   B. GO-TO-MARKET:")
+    print("      • Target frustrated DataCorp users")
+    print("      • Emphasize ease of use + powerful AI")
+    print("      • Leverage our agility for fast iteration")
+    print("   ")
+    print("   C. PRODUCT STRATEGY:")
+    print("      • Maintain technical depth for enterprise")
+    print("      • Prioritize intuitive UX")
+    print("      • Build on customer pain points")
+    
+    print("\n======================================================================")
+    print("STRATEGIC ANALYSIS COMPLETE")
+    print(f"Total syllogisms: {len(world.syllogisms)}")
+    print(f"Knowledge entities: {len(world.particulars)}")
+    print("======================================================================")
+}
+
+# ==============================================================================
+# This demonstrates domain mastery through WORLD's inferential machinery:
+#
+# ONTOLOGY → Define all business concepts
+# CLASSIFICATION → Categorize using the 10 categories  
+# REASONING → Build syllogisms expressing business logic
+# INFERENCE → Derive strategic insights automatically
+# DECISION → Make recommendations based on reasoning
+#
+# The same framework works for ANY domain:
+# - You define the universals (concepts)
+# - You create particulars (instances)  
+# - You set categories (properties)
+# - You write syllogisms (rules)
+# - WORLD does the inference
+#
+# This is knowledge representation + automated reasoning!
+# ==============================================================================

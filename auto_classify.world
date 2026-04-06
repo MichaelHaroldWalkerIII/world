@@ -1,0 +1,109 @@
+# WORLD Automatic Classifier Demo
+# Demonstrates: particular → category → potential → actual → cause → universal
+
+# First, let's classify different types of data
+python {
+    print("======================================================================")
+    print("WORLD AUTOMATIC CLASSIFICATION DEMO")
+    print("======================================================================")
+    print("\nClassifying various inputs to demonstrate inductive reasoning...")
+    print()
+}
+
+# Classify a number
+particular number_input: Number = 42
+
+# Classify text
+particular text_input: String = "Hello, WORLD!"
+
+# Classify a collection
+particular list_input: Collection = [1, 2, 3, 4, 5]
+
+# Now analyze each one
+python {
+    from world_core import CategoryType, CauseType
+    
+    def show_reasoning(particular_name):
+        p = world.get_particular(particular_name)
+        
+        print("\n======================================================================")
+        print(f"ANALYZING: {particular_name}")
+        print("======================================================================")
+        
+        print(f"\n1. PARTICULAR: '{p.name}'")
+        print(f"   Original data: {p.metadata.get('original_data')}")
+        
+        print(f"\n2. ACTUAL CATEGORIES:")
+        for cat_type, cat in p.categories.items():
+            if cat.is_actual():
+                print(f"   • {cat_type.name:12} = {cat.value}")
+                if cat.causes:
+                    for cause in cat.causes:
+                        print(f"      └─ Cause: {cause.cause_type.name} - {cause.description}")
+        
+        print(f"\n3. UNIVERSAL TYPE: {p.universal.name}")
+        print(f"   Essence: {p.universal.essence}")
+        
+        print(f"\n4. REASONING CHAIN:")
+        
+        # Build syllogisms
+        substance = p.get_category(CategoryType.SUBSTANCE)
+        if substance.is_actual():
+            print(f"   Major: All things of substance '{substance.value}' are classified types")
+            print(f"   Minor: '{p.name}' has substance '{substance.value}'")
+            print(f"   ∴ Therefore: '{p.name}' is a classified type")
+        
+        print(f"\n   Major: All {p.universal.name} have essence '{p.universal.essence}'")
+        print(f"   Minor: '{p.name}' is classified as {p.universal.name}")
+        print(f"   ∴ Therefore: '{p.name}' has essence '{p.universal.essence}'")
+        
+        print("\n   ------------------------------------------------------------------")
+        print(f"   CONCLUSION: {p.name} is a {p.universal.name}")
+        print("   ------------------------------------------------------------------")
+    
+    # Analyze each particular
+    show_reasoning('number_input')
+    show_reasoning('text_input')
+    show_reasoning('list_input')
+    
+    print("\n======================================================================")
+    print("SUMMARY: The Metaphysical Chain")
+    print("======================================================================")
+    print("""
+Each input follows the chain:
+  
+  PARTICULAR (individual instance)
+      ↓
+  CATEGORIES (10 aspects of being)
+      ↓
+  POTENTIAL (undefined state)
+      ↓
+  ACTUAL (defined through classification)
+      ↓
+  CAUSES (formal, final, material, efficient)
+      ↓
+  UNIVERSAL (type/essence)
+  
+This is WORLD's inductive automated reasoning!
+""")
+    print("======================================================================")
+}
+
+# Create syllogisms about the classification process itself
+syllogism: "All data can be classified into universals", "42 is data" -> "42 can be classified into a universal"
+syllogism: "All numbers have quantity", "42 is a number" -> "42 has quantity"
+syllogism: "All strings are ordered symbols", "Hello WORLD is a string" -> "Hello WORLD is ordered symbols"
+
+python {
+    print("\n======================================================================")
+    print("SYLLOGISMS CREATED:")
+    print("======================================================================")
+    
+    for i, syl in enumerate(world.syllogisms, 1):
+        print(f"\nSyllogism {i}:")
+        print(f"  Major: {syl.major_premise}")
+        print(f"  Minor: {syl.minor_premise}")
+        print(f"  ∴ {syl.conclusion}")
+    
+    print("\n======================================================================")
+}

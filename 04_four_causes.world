@@ -1,0 +1,54 @@
+# Example 4: The Four Causes and Actualization
+# Demonstrates Aristotelian causation: formal, final, material, efficient
+
+# Create a potential particular (not yet actualized)
+particular statue_potential = "block of marble" as Sculpture
+
+# The marble starts as pure potential
+category statue_potential.substance is "marble"
+category statue_potential.quality is "rough"
+
+# Actualize through the four causes
+# MATERIAL CAUSE: What it's made of
+actualize statue_potential.substance via material with "Carrara marble"
+
+# FORMAL CAUSE: What it is (its form/essence)
+actualize statue_potential.quality via formal with "David"
+
+# EFFICIENT CAUSE: Who/what made it
+actualize statue_potential.action via efficient with "Michelangelo"
+
+# FINAL CAUSE: Its purpose/telos
+actualize statue_potential.condition via final with "artistic beauty"
+
+print("Statue actualized through four causes")
+print("Material cause: Carrara marble")
+print("Formal cause: David")
+print("Efficient cause: Michelangelo")
+print("Final cause: artistic beauty")
+
+# Another example: A house
+particular house_potential = "building materials" as House
+
+actualize house_potential.substance via material with "wood and stone"
+actualize house_potential.quality via formal with "dwelling structure"
+actualize house_potential.action via efficient with "carpenter"
+actualize house_potential.condition via final with "shelter for family"
+
+# Example: Natural causation (acorn to oak)
+particular acorn = "seed" as Tree
+
+# Material cause: what it's made of
+actualize acorn.substance via material with "acorn matter"
+
+# Formal cause: what it will become
+actualize acorn.quality via formal with "oak tree"
+
+# Efficient cause: natural processes
+actualize acorn.action via efficient with "nature"
+
+# Final cause: its purpose
+actualize acorn.condition via final with "mature oak tree"
+
+print("\nAcorn actualized into oak tree through natural causes")
+print("From potential to actual: potency -> actuality")

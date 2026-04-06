@@ -1,0 +1,45 @@
+# Example 3: Python Interoperability
+# Demonstrates WORLD's backwards compatibility with Python libraries
+
+# Import Python modules
+from python import math
+from python import random
+from python import datetime
+
+# Use Python's math library with WORLD particulars
+particular circle = 5.0 as Circle
+category circle.substance is "geometric shape"
+category circle.quantity is math.pi * circle * circle
+
+print("Circle area:", math.pi * 5.0 * 5.0)
+
+# Mix WORLD metaphysics with Python
+particular data_point = random.randint(1, 100) as DataPoint
+category data_point.substance is "numerical value"
+category data_point.quality is "random"
+category data_point.quantity is data_point
+
+print("Random data point:", data_point)
+
+# Create a particular with temporal category using Python
+particular event = "Important Meeting" as Event
+category event.time is "2025-11-13"
+category event.substance is "gathering"
+category event.action is "discuss"
+
+print("Event:", event)
+print("Event time:", "2025-11-13")
+
+# Demonstrate computation with categories
+particular x = 10
+particular y = 20
+result = x + y
+
+print("Result of computation:", result)
+
+# Python list as a particular
+particular numbers = [1, 2, 3, 4, 5]
+category numbers.substance is "collection"
+category numbers.quantity is len(numbers)
+
+print("List length:", len(numbers))

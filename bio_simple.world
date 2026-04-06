@@ -1,0 +1,99 @@
+# Simple Biology Classifier
+# Minimal version that works with WORLD's lexer
+
+universal Molecule: "Chemical structure"
+universal Biomolecule: "Biological molecule" parent Molecule
+universal Protein: "Amino acid polymer" parent Biomolecule
+universal Enzyme: "Catalytic protein" parent Protein
+universal DNA: "Genetic material" parent Biomolecule
+universal RNA: "RNA molecule" parent Biomolecule
+universal Carbohydrate: "Sugar molecule" parent Biomolecule
+
+particular hemoglobin: Protein = "oxygen carrier"
+particular insulin: Protein = "hormone"
+particular catalase: Enzyme = "breaks down peroxide"
+particular glucose: Carbohydrate = "sugar"
+
+python {
+    from world_core import CategoryType, Actuality
+    
+    print("======================================================================")
+    print("Biology Classifier")
+    print("======================================================================")
+    
+    user_input = input("\nEnter biological term: ").strip()
+    
+    if user_input:
+        print(f"\nAnalyzing: {user_input}")
+        print("----------------------------------------------------------------------")
+        
+        lower = user_input.lower()
+        bio_type = "Protein"
+        reason = "default"
+        
+        # Simple keyword matching
+        if lower.endswith('ase'):
+            bio_type = "Enzyme"
+            reason = "has enzyme suffix -ase"
+        elif 'dna' in lower:
+            bio_type = "DNA"
+            reason = "contains DNA"
+        elif 'rna' in lower:
+            bio_type = "RNA"
+            reason = "contains RNA"
+        elif 'glucose' in lower or 'sugar' in lower or 'atp' in lower:
+            bio_type = "Carbohydrate"
+            reason = "sugar/energy term"
+        elif 'insulin' in lower or 'globin' in lower:
+            bio_type = "Protein"
+            reason = "protein name pattern"
+        
+        print(f"Type: {bio_type}")
+        print(f"Reason: {reason}")
+        
+        # Create and classify
+        p = world.create_particular(user_input, bio_type, user_input)
+        p.set_category(CategoryType.SUBSTANCE, bio_type, Actuality.ACTUAL)
+        
+        # Show hierarchy
+        print("\nHierarchy:")
+        current = p.universal
+        if current:
+            print(f"  {current.name}")
+            if current.parent_universal:
+                print(f"    {current.parent_universal.name}")
+                if current.parent_universal.parent_universal:
+                    print(f"      {current.parent_universal.parent_universal.name}")
+        
+        # Build syllogism
+        print("\nLogical reasoning:")
+        if bio_type == "Enzyme":
+            major = "All enzymes catalyze reactions"
+            minor = f"{user_input} is an enzyme"
+            concl = f"{user_input} catalyzes reactions"
+        elif bio_type == "DNA":
+            major = "All DNA stores genes"
+            minor = f"{user_input} is DNA"
+            concl = f"{user_input} stores genes"
+        elif bio_type == "RNA":
+            major = "All RNA transmits information"
+            minor = f"{user_input} is RNA"
+            concl = f"{user_input} transmits information"
+        elif bio_type == "Carbohydrate":
+            major = "All carbohydrates provide energy"
+            minor = f"{user_input} is a carbohydrate"
+            concl = f"{user_input} provides energy"
+        else:
+            major = "All proteins are amino acid chains"
+            minor = f"{user_input} is a protein"
+            concl = f"{user_input} is an amino acid chain"
+        
+        world.create_syllogism(major, minor, concl)
+        print(f"  {major}")
+        print(f"  {minor}")
+        print(f"  Therefore: {concl}")
+        
+        print("\n======================================================================")
+        print("Done!")
+        print("======================================================================")
+}

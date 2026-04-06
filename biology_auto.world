@@ -1,0 +1,319 @@
+# Interactive Molecular Biology - Automatic Classification
+# Uses WORLD's inferential machinery to classify any biological input
+
+# ==============================================================================
+# BUILD THE BIOLOGY KNOWLEDGE BASE
+# ==============================================================================
+
+universal Molecule: "Chemical structure with specific properties"
+universal Biomolecule: "Molecule in living systems" parent Molecule
+universal Protein: "Amino acid polymer" parent Biomolecule
+universal Enzyme: "Catalytic protein" parent Protein
+universal DNA: "Genetic information molecule" parent Biomolecule
+universal RNA: "Transcribed genetic information" parent Biomolecule
+universal Lipid: "Hydrophobic molecule" parent Biomolecule
+universal Carbohydrate: "Sugar molecule" parent Biomolecule
+
+universal Organism: "Living system"
+universal Cell: "Basic unit of life" parent Organism
+universal Bacterium: "Single-celled prokaryote" parent Cell
+
+# Load reference knowledge - these are training examples
+particular hemoglobin: Protein = "Oxygen transport protein"
+particular insulin: Protein = "Blood sugar hormone"
+particular collagen: Protein = "Structural protein"
+particular antibody: Protein = "Immune protein"
+
+particular dna_polymerase: Enzyme = "DNA synthesis"
+particular rna_polymerase: Enzyme = "RNA synthesis"  
+particular kinase: Enzyme = "Phosphorylation enzyme"
+particular protease: Enzyme = "Protein digestion"
+
+particular glucose: Carbohydrate = "Simple sugar"
+particular atp: Carbohydrate = "Energy currency"
+particular starch: Carbohydrate = "Storage carbohydrate"
+
+particular cholesterol: Lipid = "Membrane steroid"
+particular phospholipid: Lipid = "Membrane lipid"
+
+particular genomic_dna: DNA = "Chromosomal DNA"
+particular mrna: RNA = "Messenger RNA"
+
+particular ecoli: Bacterium = "E. coli bacteria"
+particular yeast: Cell = "Yeast cell"
+
+# Set categories for training data
+category hemoglobin.action = "Transporting oxygen"
+category insulin.action = "Regulating blood glucose"
+category dna_polymerase.action = "Synthesizing DNA"
+category glucose.action = "Providing energy"
+category cholesterol.action = "Forming membranes"
+
+# ==============================================================================
+# AUTOMATIC CLASSIFICATION ENGINE
+# ==============================================================================
+
+python {
+    from world_core import CategoryType, Actuality
+    import sys
+    
+    print("======================================================================")
+    print("WORLD BIOLOGICAL CLASSIFIER - Automatic Inference")
+    print("======================================================================")
+    print("\nKnowledge Base Status:")
+    print(f"  Training examples: {len(world.particulars)} reference molecules")
+    print(f"  Biological concepts: {len(world.hierarchy.universals)} universals")
+    print("\nClassification Method: Inductive reasoning from training data")
+    print("======================================================================")
+    
+    # Get user input
+    print("\nEnter a biological entity (or 'list' to see examples):")
+    user_input = input("> ").strip()
+    
+    if user_input.lower() == 'list':
+        print("\nTraining Examples in Knowledge Base:")
+        for name, p in world.particulars.items():
+            print(f"  • {name}: {p.universal.name}")
+        print("\nNow enter your own:")
+        user_input = input("> ").strip()
+    
+    if not user_input:
+        print("No input provided.")
+        sys.exit(0)
+    
+    print(f"\n======================================================================")
+    print(f"CLASSIFYING: {user_input}")
+    print("======================================================================")
+    print("\nStep 1: PATTERN ANALYSIS")
+    print("----------------------------------------------------------------------")
+    
+    input_lower = user_input.lower()
+    
+    # Analyze linguistic patterns
+    patterns = {
+        'enzyme_suffix': input_lower.endswith('ase') or input_lower.endswith('ase)'),
+        'protein_names': any(x in input_lower for x in ['globin', 'bumin', 'sulin', 'lagen', 'body', 'factor']),
+        'nucleic': any(x in input_lower for x in ['dna', 'rna', 'nucleic', 'genetic']),
+        'energy': any(x in input_lower for x in ['atp', 'adp', 'amp', 'gtp', 'nadh']),
+        'sugar': any(x in input_lower for x in ['ose', 'glucose', 'fructose', 'sugar', 'saccharide']),
+        'lipid': any(x in input_lower for x in ['lipid', 'sterol', 'cholesterol', 'fatty', 'phospho']),
+        'organism': any(x in input_lower for x in ['cell', 'coli', 'bacteria', 'yeast', 'organism'])
+    }
+    
+    print(f"Linguistic patterns detected:")
+    for pattern, detected in patterns.items():
+        if detected:
+            print(f"  ✓ {pattern}")
+    
+    print("\nStep 2: SIMILARITY MATCHING")
+    print("----------------------------------------------------------------------")
+    
+    # Find similar entities in knowledge base
+    similarities = []
+    for name, particular in world.particulars.items():
+        name_lower = name.lower()
+        
+        # Calculate similarity score
+        score = 0
+        
+        # Exact match
+        if input_lower == name_lower:
+            score += 100
+        
+        # Substring match
+        if input_lower in name_lower or name_lower in input_lower:
+            score += 50
+        
+        # Shared words
+        input_words = set(input_lower.replace('_', ' ').split())
+        name_words = set(name_lower.replace('_', ' ').split())
+        shared = input_words.intersection(name_words)
+        score += len(shared) * 20
+        
+        # Same suffix
+        if len(input_lower) > 3 and len(name_lower) > 3:
+            if input_lower[-3:] == name_lower[-3:]:
+                score += 30
+        
+        if score > 0:
+            similarities.append((name, particular, score))
+    
+    # Sort by similarity
+    similarities.sort(key=lambda x: x[2], reverse=True)
+    
+    if similarities:
+        print("Most similar entities in knowledge base:")
+        for name, particular, score in similarities[:3]:
+            print(f"  • {name} ({particular.universal.name}) - similarity: {score}")
+    else:
+        print("  No close matches found in training data")
+    
+    print("\nStep 3: INFERENTIAL REASONING")
+    print("----------------------------------------------------------------------")
+    
+    # Determine classification through reasoning
+    confidence_scores = {
+        'Enzyme': 0,
+        'Protein': 0,
+        'DNA': 0,
+        'RNA': 0,
+        'Carbohydrate': 0,
+        'Lipid': 0,
+        'Cell': 0,
+        'Bacterium': 0
+    }
+    
+    # Rule 1: Suffix patterns
+    if patterns['enzyme_suffix']:
+        confidence_scores['Enzyme'] += 50
+        print("  Rule 1: Ends with 'ase' → likely Enzyme (+50)")
+    
+    # Rule 2: Similar to known entities
+    if similarities:
+        top_match_type = similarities[0][1].universal.name
+        confidence_scores[top_match_type] += 40
+        print(f"  Rule 2: Similar to {similarities[0][0]} → likely {top_match_type} (+40)")
+    
+    # Rule 3: Nucleic acid patterns
+    if patterns['nucleic']:
+        if 'dna' in input_lower:
+            confidence_scores['DNA'] += 60
+            print("  Rule 3: Contains 'DNA' → likely DNA (+60)")
+        elif 'rna' in input_lower:
+            confidence_scores['RNA'] += 60
+            print("  Rule 3: Contains 'RNA' → likely RNA (+60)")
+    
+    # Rule 4: Energy molecules
+    if patterns['energy']:
+        confidence_scores['Carbohydrate'] += 50
+        print("  Rule 4: Energy molecule pattern → likely Carbohydrate (+50)")
+    
+    # Rule 5: Sugar patterns
+    if patterns['sugar']:
+        confidence_scores['Carbohydrate'] += 45
+        print("  Rule 5: Sugar-related term → likely Carbohydrate (+45)")
+    
+    # Rule 6: Lipid patterns
+    if patterns['lipid']:
+        confidence_scores['Lipid'] += 55
+        print("  Rule 6: Lipid-related term → likely Lipid (+55)")
+    
+    # Rule 7: Protein names
+    if patterns['protein_names']:
+        confidence_scores['Protein'] += 40
+        print("  Rule 7: Protein naming pattern → likely Protein (+40)")
+    
+    # Rule 8: Organism patterns
+    if patterns['organism']:
+        confidence_scores['Cell'] += 45
+        confidence_scores['Bacterium'] += 45
+        print("  Rule 8: Organism pattern → likely Cell/Bacterium (+45)")
+    
+    # Rule 9: Default to protein for unknown
+    if max(confidence_scores.values()) < 30:
+        confidence_scores['Protein'] += 20
+        print("  Rule 9: No strong patterns → default to Protein (+20)")
+    
+    # Get best classification
+    bio_type = max(confidence_scores.items(), key=lambda x: x[1])[0]
+    confidence = confidence_scores[bio_type]
+    
+    print(f"\nClassification Decision:")
+    print(f"  Type: {bio_type}")
+    print(f"  Confidence: {confidence}/100")
+    
+    # Create the particular
+    universal = world.hierarchy.get_universal(bio_type)
+    particular = world.create_particular(f"classified_{user_input}", bio_type, user_input)
+    
+    # Set categories
+    particular.set_category(CategoryType.SUBSTANCE, bio_type, Actuality.ACTUAL)
+    particular.set_category(CategoryType.QUALITY, f"{bio_type} molecule", Actuality.ACTUAL)
+    
+    # Type-specific actions
+    action_map = {
+        'Enzyme': 'Catalyzing biochemical reactions',
+        'Protein': 'Performing structural or functional role',
+        'DNA': 'Storing genetic information',
+        'RNA': 'Transmitting genetic information',
+        'Carbohydrate': 'Providing energy or structure',
+        'Lipid': 'Forming membranes or storing energy',
+        'Cell': 'Carrying out life processes',
+        'Bacterium': 'Living and reproducing'
+    }
+    
+    particular.set_category(CategoryType.ACTION, action_map.get(bio_type, 'Biological function'), Actuality.ACTUAL)
+    
+    print("\nStep 4: RESULTS")
+    print("======================================================================")
+    print(f"Input: {user_input}")
+    print(f"Classification: {bio_type}")
+    print(f"Essence: {universal.essence}")
+    
+    print("\nInheritance Chain:")
+    current = universal
+    level = 0
+    while current:
+        if level == 0:
+            indent = ""
+        elif level == 1:
+            indent = "  "
+        elif level == 2:
+            indent = "    "
+        else:
+            indent = "      "
+        print(f"  {indent}└─ {current.name}: {current.essence}")
+        current = current.parent_universal
+        level += 1
+    
+    print("\nInferred Properties:")
+    for cat_type, cat in particular.categories.items():
+        if cat.is_actual():
+            print(f"  • {cat_type.name}: {cat.value}")
+    
+    print("\nBiological Syllogisms:")
+    
+    # Build type-specific syllogisms
+    if bio_type == 'Enzyme':
+        syl1 = world.create_syllogism(
+            "All enzymes catalyze biochemical reactions",
+            f"{user_input} is an enzyme",
+            f"{user_input} catalyzes biochemical reactions"
+        )
+        syl2 = world.create_syllogism(
+            "All enzymes are proteins",
+            f"{user_input} is an enzyme",
+            f"{user_input} is a protein"
+        )
+        print(f"  1. {syl1.conclusion}")
+        print(f"  2. {syl2.conclusion}")
+        
+    elif bio_type == 'Protein':
+        syl1 = world.create_syllogism(
+            "All proteins are polymers of amino acids",
+            f"{user_input} is a protein",
+            f"{user_input} is a polymer of amino acids"
+        )
+        print(f"  1. {syl1.conclusion}")
+        
+    elif bio_type in ['DNA', 'RNA']:
+        syl1 = world.create_syllogism(
+            "All nucleic acids store genetic information",
+            f"{user_input} is a nucleic acid",
+            f"{user_input} stores genetic information"
+        )
+        print(f"  1. {syl1.conclusion}")
+    
+    # Universal syllogism
+    syl_universal = world.create_syllogism(
+        f"All {bio_type}s are biomolecules",
+        f"{user_input} is a {bio_type}",
+        f"{user_input} is a biomolecule"
+    )
+    print(f"  → {syl_universal.conclusion}")
+    
+    print("\n======================================================================")
+    print("Classification complete via inductive reasoning!")
+    print(f"Total syllogisms created: {len(world.syllogisms)}")
+    print("======================================================================")
+}

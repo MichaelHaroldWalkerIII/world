@@ -1,0 +1,91 @@
+# Example 2: Data Classification with Python Libraries
+# Demonstrates WORLD's automated reasoning and Python interoperability
+
+# Import and use Python libraries
+python {
+    import numpy as np
+    import json
+    from datetime import datetime
+    
+    # Generate some sample data
+    numbers = np.array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+    text_data = "WORLD connects empirical data with metaphysical truths"
+    structured_data = {
+        "name": "Dataset Alpha",
+        "values": [10, 20, 30, 40, 50],
+        "timestamp": datetime.now().isoformat()
+    }
+    
+    print("=" * 60)
+    print("DATA CLASSIFICATION EXAMPLE")
+    print("=" * 60)
+}
+
+# WORLD will automatically classify the Python data
+particular dataset_numbers: Collection = numbers
+particular dataset_text: String = text_data  
+particular dataset_json: Collection = structured_data
+
+# Examine the automatically assigned categories
+python {
+    print("\nAutomatic Classification Results:")
+    print("-" * 60)
+    
+    # Numbers
+    nums = world.get_particular('dataset_numbers')
+    print(f"\n1. {nums.name}:")
+    print(f"   Universal: {nums.universal.name}")
+    print(f"   Substance: {nums.get_category(world_core.CategoryType.SUBSTANCE).value}")
+    print(f"   Quantity: {nums.get_category(world_core.CategoryType.QUANTITY).value}")
+    
+    # Text
+    text = world.get_particular('dataset_text')
+    print(f"\n2. {text.name}:")
+    print(f"   Universal: {text.universal.name}")
+    print(f"   Quality: {text.get_category(world_core.CategoryType.QUALITY).value}")
+    
+    # Structured data
+    struct = world.get_particular('dataset_json')
+    print(f"\n3. {struct.name}:")
+    print(f"   Universal: {struct.universal.name}")
+    print(f"   Quantity: {struct.get_category(world_core.CategoryType.QUANTITY).value} keys")
+}
+
+# Define domain-specific universals
+universal NumericDataset: "Quantitative measurements" parent Collection
+universal TextualData: "Linguistic information" parent String
+
+# Refine the particulars with domain knowledge
+particular analyzed_numbers: NumericDataset
+
+python {
+    # Perform statistical analysis
+    mean_val = numbers.mean()
+    std_val = numbers.std()
+    
+    print("\n" + "=" * 60)
+    print("STATISTICAL ANALYSIS")
+    print("=" * 60)
+    print(f"Mean: {mean_val:.2f}")
+    print(f"Standard Deviation: {std_val:.2f}")
+    print(f"Min: {numbers.min()}, Max: {numbers.max()}")
+    
+    # Store results as a new particular
+    results = {
+        'mean': float(mean_val),
+        'std': float(std_val),
+        'count': len(numbers)
+    }
+}
+
+particular analysis_results: Collection = results
+
+# Create reasoning about the data
+syllogism: "All numeric datasets have statistical properties", "dataset_numbers is a numeric dataset" -> "dataset_numbers has statistical properties"
+
+python {
+    print("\n" + "=" * 60)
+    print("WORLD demonstrates inductive automated reasoning:")
+    print("Data -> Classification -> Context -> Understanding")
+    print("=" * 60)
+}
